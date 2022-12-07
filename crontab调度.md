@@ -31,14 +31,14 @@ auth.key=hskj_123456_hskj
 
 ```
 
-1. db.参数是日志数据输出的数据库配置相关信息
+## db.参数是日志数据输出的数据库配置相关信息
 
 - db.url 连接数据库URL信息
 - db.database 连接数据库DB信息
 - db.username 连接数据库用户名称
 - db.password 连接数据库用户口令
 
-2. auth.参数是登录认证配置相关信息
+## auth.参数是登录认证配置相关信息
 - auth.type 支持file和db类型
 - auth.username 登录用户名称
 - auth.password 登录口令（密文）paI+Td8SvwQtpZwOsIyO6Q==是123456
