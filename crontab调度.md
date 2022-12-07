@@ -31,21 +31,22 @@ auth.key=hskj_123456_hskj
 
 ```
 
-- db.参数是日志数据输出的数据库配置相关信息
+1. db.参数是日志数据输出的数据库配置相关信息
 
-db.url 连接数据库URL信息
-db.database 连接数据库DB信息
-db.username 连接数据库用户名称
-db.password 连接数据库用户口令
+- db.url 连接数据库URL信息
+- db.database 连接数据库DB信息
+- db.username 连接数据库用户名称
+- db.password 连接数据库用户口令
 
-- auth.参数是登录认证配置相关信息
-auth.type 支持file和db类型
-auth.username 登录用户名称
-auth.password 登录口令（密文）paI+Td8SvwQtpZwOsIyO6Q==是123456
-auth.key 加密盐值
+2. auth.参数是登录认证配置相关信息
+- auth.type 支持file和db类型
+- auth.username 登录用户名称
+- auth.password 登录口令（密文）paI+Td8SvwQtpZwOsIyO6Q==是123456
+- auth.key 加密盐值（不可修改）
 
 # 执行方式
 run_crontab.exe -fileUrl conf.cron
 
 # 访问方式
-访问管理后台，默认浏览http://127.0.0.1:11100/pro_3 登录用户名称u1，登录用户口令123456
+访问管理后台，默认浏览http://127.0.0.1:11100/pro_3 
+<br>登录用户名称u1，登录用户口令123456
