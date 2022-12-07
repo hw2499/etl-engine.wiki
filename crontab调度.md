@@ -48,7 +48,7 @@ auth.key=hskj_123456_hskj
 
 ```shell
 <Jobs logLevel="trace" showLogo="true" port="11100" engineFile="d:/run_graph.exe" confDir="d:/" startHttp="true" outDbLog="true" alterLog="false" serverCertFile="" serverKeyFile="" >
-  
+</Jobs>
 ```
 1. logLevel 控制台输出日志级别（info，debug，trace）
 2. showLogo 控制台输出logo
