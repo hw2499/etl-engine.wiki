@@ -44,6 +44,23 @@ auth.key=hskj_123456_hskj
 - auth.password 登录口令（密文）paI+Td8SvwQtpZwOsIyO6Q==是123456
 - auth.key 加密盐值（不可修改）
 
+## conf.cron配置文件
+
+```shell
+<Jobs logLevel="trace" showLogo="true" port="11100" engineFile="d:/run_graph.exe" confDir="d:/" startHttp="true" outDbLog="true" alterLog="false" serverCertFile="" serverKeyFile="" >
+  
+```
+1. logLevel 控制台输出日志级别（info，debug，trace）
+2. showLogo 控制台输出logo
+3. port  默认启动http/https服务的监听端口（默认11100）
+4. engineFile 引擎文件所在位置（根据实际部署情况修改）
+5. confDir 任务配置文件的根目录（根据实际部署情况修改）
+6. startHttp 是否启动http/https服务
+7. outDbLog 是否输出日志信息到日志数据库
+8. alterLog 是否输出预警信息
+9. serverCertFile https服务证书文件位置 
+10. serverKeyFile https服务秘钥文件位置 
+
 # 执行方式
 run_crontab.exe -fileUrl conf.cron
 
