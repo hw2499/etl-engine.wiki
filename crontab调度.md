@@ -47,6 +47,7 @@ auth.key=hskj_123456_hskj
 ## conf.cron配置文件
 
 ```shell
+<?xml version="1.0" encoding="UTF-8"?>
 <Jobs logLevel="trace" showLogo="true" port="11100" engineFile="d:/run_graph.exe" confDir="d:/" startHttp="true" outDbLog="true" alterLog="false" serverCertFile="" serverKeyFile="" >
 </Jobs>
 ```
