@@ -44,6 +44,8 @@ auth.key=hskj_123456_hskj
 - auth.password 登录口令（密文）paI+Td8SvwQtpZwOsIyO6Q== 匹配明文123456
 - auth.key 加密盐值（不可修改）
 
+<br>更多配置信息持续更新...
+
 ## conf.cron配置文件
 
 ```shell
