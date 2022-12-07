@@ -62,6 +62,79 @@ auth.key=hskj_123456_hskj
 9. serverCertFile https服务证书文件位置 
 10. serverKeyFile https服务秘钥文件位置 
 
+# 日志数据库表结构
+
+**mysql数据库脚本**
+
+```shell
+
+CREATE DATABASE  `db1`  ;
+
+USE `db1`;
+
+/*Table structure for table `t_etl_logs` */
+
+DROP TABLE IF EXISTS `t_etl_logs`;
+
+CREATE TABLE `t_etl_logs` (
+  `UUID` varchar(32) NOT NULL,
+  `username` varchar(32) ,
+  `flag` varchar(32) DEFAULT '0',
+  `taskuuid` varchar(32) DEFAULT NULL,
+  `fileurl` varchar(300) DEFAULT NULL,
+  `taskdesc` varchar(200) DEFAULT NULL,
+  `nodeid` varchar(100) DEFAULT NULL,
+  `STATUS` varchar(32) DEFAULT NULL,
+  `recordnum` varchar(100) DEFAULT NULL,
+  `ERRORS` varchar(300) DEFAULT NULL,
+  `writetime` varchar(32) DEFAULT NULL,
+  PRIMARY KEY (`UUID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+/*Table structure for table `t_job_list` */
+
+DROP TABLE IF EXISTS `t_job_list`;
+
+CREATE TABLE `t_job_list` (
+  `UUID` varchar(32) NOT NULL,
+  `username` varchar(32) ,
+  `PORT` varchar(32) DEFAULT NULL,
+  `jobid` varchar(32) DEFAULT NULL,
+  `jobdesc` varchar(300) DEFAULT NULL,
+  `STATUS` varchar(32) DEFAULT NULL,
+  `ERRORS` varchar(300) DEFAULT NULL,
+  `writetime` varchar(32) DEFAULT NULL,
+  PRIMARY KEY (`UUID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+/*Table structure for table `t_job_logs` */
+
+DROP TABLE IF EXISTS `t_job_logs`;
+
+CREATE TABLE `t_job_logs` (
+  `UUID` varchar(32) NOT NULL,
+  `username` varchar(32) ,
+  `PORT` varchar(32) DEFAULT NULL,
+  `jobuuid` varchar(32) DEFAULT NULL,
+  `taskuuid` varchar(32) DEFAULT NULL,
+  `cronexpress` varchar(100) DEFAULT NULL,
+  `cronfileurl` varchar(300) DEFAULT NULL,
+  `graphfileurl` varchar(300) DEFAULT NULL,
+  `STATUS` varchar(32) DEFAULT NULL,
+  `errors` varchar(300) DEFAULT NULL,
+  `writetime` varchar(32) DEFAULT NULL,
+  PRIMARY KEY (`UUID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE `t_auth_user_info` (
+  `username` varchar(32) NOT NULL,
+  `password` varchar(100) DEFAULT NULL,
+  `writetime` varchar(32) DEFAULT NULL,
+  PRIMARY KEY (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+insert into t_auth_user_info (username,password,writetime) values ('admin','paI+Td8SvwQtpZwOsIyO6Q==','2022-09-27 10:11:12');
+```
+
 # 执行方式
 run_crontab.exe -fileUrl conf.cron
 
