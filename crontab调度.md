@@ -142,6 +142,7 @@ insert into t_auth_user_info (username,password,writetime) values ('admin','paI+
 run_crontab.exe -fileUrl conf.cron
 ```
 # 自动生成使用授权
+**使用体验到期后，如希望继续试用，可通过下面方式自行生成试用授权**
 ```shell
 run_crontab.exe -freeLicense true
 ```
