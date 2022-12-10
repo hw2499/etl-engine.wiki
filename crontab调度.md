@@ -138,7 +138,13 @@ insert into t_auth_user_info (username,password,writetime) values ('admin','paI+
 ```
 
 # 执行方式
+```shell
 run_crontab.exe -fileUrl conf.cron
+```
+# 自动生成使用授权:)
+```shell
+run_crontab.exe -freeLicense true
+```
 
 # 访问方式
 访问管理后台，默认浏览http://127.0.0.1:11100/pro_3 
