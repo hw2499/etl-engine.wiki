@@ -141,7 +141,7 @@ insert into t_auth_user_info (username,password,writetime) values ('admin','paI+
 ```shell
 run_crontab.exe -fileUrl conf.cron
 ```
-# 自动生成使用授权:)
+# 自动生成使用授权
 ```shell
 run_crontab.exe -freeLicense true
 ```
