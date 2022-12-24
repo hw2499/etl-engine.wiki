@@ -1,4 +1,4 @@
-默认情况etl-designer已经集成到run_crontab服务中，启动run_crontab服务后，通过[浏览器访问](https://github.com/hw2499/etl-engine/wiki/crontab%E8%B0%83%E5%BA%A6/_edit#%E8%AE%BF%E9%97%AE%E6%96%B9%E5%BC%8F)后台管理系统进行使用
+默认情况etl-designer已经集成到run_crontab服务中，启动run_crontab服务后，通过[浏览器访问](https://github.com/hw2499/etl-engine/wiki/etl-crontab%E8%B0%83%E5%BA%A6)后台管理系统进行使用
 # 支持配置调度来执行etl-engine任务
 
 1. 支持通过crontab表达式配置并执行周期性etl-engine任务
