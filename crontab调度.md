@@ -153,8 +153,8 @@ run_crontab.exe -freeLicense true
 <br>登录用户名称u1，登录用户口令123456
 
 # Http/Https API 接口
-更多接口陆续进行开放
-| 方式   | 接口名称                 | 接口地址                    | 参数                                                                                                                                                                                   | 说明                                                                                   | 返回内容                                                                                                                                                                           |
+
+| 方式   | 接口名称       | 接口地址     | 参数     | 说明    | 返回内容       |                                                                                                                                                                                                                                                                                                              
 |------|---------|--------|----|-----|-----|
 | POST | 立即运行指定的Job，供外部系统使用   | /runJobForGraphFile     | "jsondata":{ "method":"runjobforgraphfile","username":"u1","graphfile":"d:/读写数据表1.grf","globalargs":"arg1=abc;arg2=上海" }                                                             | Body:x-www-form-urlencoded                                                           | {"status":"success","msg":""}                                                                                                                                                  |
 
