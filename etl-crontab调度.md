@@ -30,6 +30,16 @@ auth.username=u1
 auth.password=paI+Td8SvwQtpZwOsIyO6Q==
 auth.key=hskj_123456_hskj
 
+alter.type=http
+alter.http.url=http://127.0.0.1:18000/fr/postDeviceNotify
+alter.http.method=post
+alter.http.contenttype=application/x-www-form-urlencoded
+alter.http.fixedtoken=
+alter.http.username=
+alter.http.password=
+alter.http.extinfo=devicdCode=001;address=北京
+alter.http.isdetail=false
+
 ```
 
 ## db.参数 日志数据输出的数据库配置相关信息
@@ -44,6 +54,17 @@ auth.key=hskj_123456_hskj
 - auth.username 登录用户名称
 - auth.password 登录口令（密文）paI+Td8SvwQtpZwOsIyO6Q== 匹配明文123456
 - auth.key 加密盐值（不可修改）
+
+## alter.参数 输出预警信息
+- alter.type 支持类型，默认http
+- alter.http.url http/https服务端地址
+- alter.http.method post方式
+- alter.http.contenttype header头信息，推荐使用application/x-www-form-urlencoded
+- alter.http.fixedtoken 固定token，需要服务端支持
+- alter.http.username baseAuth认证用户名称，需要服务端支持
+- alter.http.password baseAuth认证用户密码，需要服务端支持
+- alter.http.extinfo 额外信息，需要服务端支持
+- alter.http.isdetail 是否输出日志明细
 
 <br>更多配置信息持续更新...
 
