@@ -1,4 +1,4 @@
-默认情况etl-designer已经集成到run_crontab服务中，启动run_crontab服务后，通过[浏览器访问](https://github.com/hw2499/etl-engine/wiki/etl-crontab%E8%B0%83%E5%BA%A6#%E8%AE%BF%E9%97%AE%E6%96%B9%E5%BC%8F)后台管理系统进行使用
+默认情况etl-designer已经集成到etl_crontab服务中，启动etl_crontab服务后，通过[浏览器访问](https://github.com/hw2499/etl-engine/wiki/etl-crontab%E8%B0%83%E5%BA%A6#%E8%AE%BF%E9%97%AE%E6%96%B9%E5%BC%8F)后台管理系统进行使用
 # 支持配置调度来执行etl-engine任务
 
 1. 支持通过crontab表达式配置并执行周期性etl-engine任务
@@ -8,15 +8,15 @@
 
 # 功能特性
 
-1. run_crontab支持启动http/https服务（整合etl-designer和etl-crontab功能）。
-2. run_crontab服务端暴露接口支持https双向认证，支持Basic Auth认证、支持Token认证功能。
-3. run_crontab支持执行过程中，失败情况通过http/https协议发送预警功能（根据用户需求提供sms发送预警）。
-4. run_crontab支持集中模式部署和分离模式部署两种场景，方便用户根据实际场景进行集成。
-5. run_crontab为实现高可用，支持自动向consul进行服务注册。
+1. etl_crontab支持启动http/https服务（整合etl-designer和etl-crontab功能）。
+2. etl_crontab服务端暴露接口支持https双向认证，支持Basic Auth认证、支持Token认证功能。
+3. etl_crontab支持执行过程中，失败情况通过http/https协议发送预警功能（根据用户需求提供sms发送预警）。
+4. etl_crontab支持集中模式部署和分离模式部署两种场景，方便用户根据实际场景进行集成。
+5. etl_crontab为实现高可用，支持自动向consul进行服务注册。
 
 # 配置文件sys.properties
 
-该配置文件与run_crontab在一个目录下。
+该配置文件与etl_crontab在一个目录下。
 
 ```shell
 db.type=mysql
@@ -72,7 +72,7 @@ alter.http.isdetail=false
 
 ```shell
 <?xml version="1.0" encoding="UTF-8"?>
-<Jobs logLevel="trace" showLogo="true" port="11100" engineFile="d:/run_graph.exe" confDir="d:/" startHttp="true" outDbLog="true" alterLog="false" serverCertFile="" serverKeyFile="" >
+<Jobs logLevel="trace" showLogo="true" port="11100" engineFile="d:/etl_engine.exe" confDir="d:/" startHttp="true" outDbLog="true" alterLog="false" serverCertFile="" serverKeyFile="" >
 </Jobs>
 ```
 1. logLevel 控制台输出日志级别（info，debug，trace）
@@ -161,17 +161,17 @@ insert into t_auth_user_info (username,password,writetime) values ('admin','paI+
 
 # 执行方式
 ```shell
-run_crontab.exe -fileUrl conf.cron
+etl_crontab.exe -fileUrl conf.cron
 ```
 # 自动生成使用授权
 **使用体验到期后，如希望继续试用，可通过下面方式自行生成试用授权**
 ```shell
-run_crontab.exe -freeLicense true
+etl_crontab.exe -freeLicense true
 ```
 
 # 访问方式
-访问管理后台，默认浏览http://127.0.0.1:11100/pro_3 
-<br>登录用户名称u1，登录用户口令123456
+访问管理后台，默认浏览http://127.0.0.1:11100/etl_designer/
+<br>登录用户名称admin，登录用户口令123456
 
 # Http/Https API 接口
 
