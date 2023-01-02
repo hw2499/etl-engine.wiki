@@ -26,7 +26,7 @@ db.username=root
 db.password=123456
 
 auth.type=file
-auth.username=u1
+auth.username=admin
 auth.password=paI+Td8SvwQtpZwOsIyO6Q==
 auth.key=hskj_123456_hskj
 
