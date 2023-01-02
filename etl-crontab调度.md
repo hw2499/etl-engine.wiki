@@ -170,7 +170,7 @@ etl_crontab.exe -freeLicense true
 ```
 
 # 访问方式
-访问管理后台，默认浏览http://127.0.0.1:11100/etl_designer/
+访问管理后台，默认浏览http://127.0.0.1:11100/etl_designer
 <br>登录用户名称admin，登录用户口令123456
 
 # Http/Https API 接口
