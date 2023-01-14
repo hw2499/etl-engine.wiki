@@ -28,6 +28,25 @@ etl_crontab.exe -freeLicense true
 访问管理后台，默认浏览http://127.0.0.1:11100/etl_designer
 <br>登录用户名称admin，登录用户口令123456
 
+## conf.cron配置文件
+
+```shell
+<?xml version="1.0" encoding="UTF-8"?>
+<Jobs logLevel="trace" showLogo="true" port="11100" engineFile="d:/etl_engine.exe" confDir="d:/" startHttp="true" outDbLog="true" alterLog="false" serverCertFile="" serverKeyFile="" >
+</Jobs>
+```
+1. logLevel 控制台输出日志级别（info，debug，trace）
+2. showLogo 控制台输出logo
+3. port  默认启动http/https服务的监听端口（默认11100）
+4. engineFile 引擎文件所在位置（根据实际部署情况修改）
+5. confDir 任务配置文件的根目录（根据实际部署情况修改）
+6. startHttp 是否启动http/https服务
+7. outDbLog 是否输出日志信息到日志数据库
+8. alterLog 是否输出预警信息
+9. serverCertFile https服务证书文件位置 
+10. serverKeyFile https服务秘钥文件位置 
+
+
 # 配置文件sys.properties
 
 该配置文件与etl_crontab在一个目录下。
@@ -82,23 +101,7 @@ alter.http.isdetail=false
 
 <br>更多配置信息持续更新...
 
-## conf.cron配置文件
 
-```shell
-<?xml version="1.0" encoding="UTF-8"?>
-<Jobs logLevel="trace" showLogo="true" port="11100" engineFile="d:/etl_engine.exe" confDir="d:/" startHttp="true" outDbLog="true" alterLog="false" serverCertFile="" serverKeyFile="" >
-</Jobs>
-```
-1. logLevel 控制台输出日志级别（info，debug，trace）
-2. showLogo 控制台输出logo
-3. port  默认启动http/https服务的监听端口（默认11100）
-4. engineFile 引擎文件所在位置（根据实际部署情况修改）
-5. confDir 任务配置文件的根目录（根据实际部署情况修改）
-6. startHttp 是否启动http/https服务
-7. outDbLog 是否输出日志信息到日志数据库
-8. alterLog 是否输出预警信息
-9. serverCertFile https服务证书文件位置 
-10. serverKeyFile https服务秘钥文件位置 
 
 # 日志数据库表结构
 
