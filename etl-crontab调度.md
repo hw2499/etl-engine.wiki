@@ -14,6 +14,20 @@
 4. etl_crontab支持集中模式部署和分离模式部署两种场景，方便用户根据实际场景进行集成。
 5. etl_crontab为实现高可用，支持自动向consul进行服务注册。
 
+# 执行方式
+```shell
+etl_crontab.exe -fileUrl conf.cron
+```
+# 自动生成使用授权
+**使用体验到期后，如希望继续试用，可通过下面方式自行生成试用授权**
+```shell
+etl_crontab.exe -freeLicense true
+```
+
+# 访问方式
+访问管理后台，默认浏览http://127.0.0.1:11100/etl_designer
+<br>登录用户名称admin，登录用户口令123456
+
 # 配置文件sys.properties
 
 该配置文件与etl_crontab在一个目录下。
@@ -159,19 +173,7 @@ CREATE TABLE `t_auth_user_info` (
 insert into t_auth_user_info (username,password,writetime) values ('admin','paI+Td8SvwQtpZwOsIyO6Q==','2022-09-27 10:11:12');
 ```
 
-# 执行方式
-```shell
-etl_crontab.exe -fileUrl conf.cron
-```
-# 自动生成使用授权
-**使用体验到期后，如希望继续试用，可通过下面方式自行生成试用授权**
-```shell
-etl_crontab.exe -freeLicense true
-```
 
-# 访问方式
-访问管理后台，默认浏览http://127.0.0.1:11100/etl_designer
-<br>登录用户名称admin，登录用户口令123456
 
 # Http/Https API 接口
 
