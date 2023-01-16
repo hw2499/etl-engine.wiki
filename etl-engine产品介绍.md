@@ -7,4 +7,6 @@
 1. etl-designer云端设计器通过拖拉拽的方式生成etl-engine引擎可识别的ETL任务配置文件；
 1. etl-crontab调度设计器负责按时间周期执行指定的ETL任务，及查询ETL任务执行日志功能。
 # 详细介绍
-链接：https://pan.baidu.com/s/19b0Vd6ltMzHSxaqmEJMlsg?pwd=lpue 
+
+链接：https://pan.baidu.com/s/1TL00bs9lvi0-8zrKewFrcg?pwd=kc7a 
+
