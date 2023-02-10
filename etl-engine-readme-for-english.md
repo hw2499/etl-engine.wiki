@@ -141,9 +141,9 @@ Read from the source data - > (the target data type conversion | data distributi
 
 # Support node type
 `Any read node can output to any write node`
-##  [DB_INPUT_TABLE](./README.md#%E8%8A%82%E7%82%B9db_input_table)
+##  [DB_INPUT_TABLE](https://github.com/hw2499/etl-engine/wiki/etl-engine-readme-for-english#db_input_table)
 `Input node - Read the data table`
-##  [DB_OUTPUT_TABLE](./README.md#%E8%8A%82%E7%82%B9db_output_table)
+##  [DB_OUTPUT_TABLE](https://github.com/hw2499/etl-engine/wiki/etl-engine-readme-for-english#db_output_table)
 `Output node - Write data table`
 ##  [XLS_READER](./README.md#%E8%8A%82%E7%82%B9xls_reader)
 `Input node - Read excel file`
