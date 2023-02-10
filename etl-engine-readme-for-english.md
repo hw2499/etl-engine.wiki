@@ -1,4 +1,7 @@
 # etl-engine
+[![CN doc](https://img.shields.io/badge/文档-中文版-blue.svg)](https://github.com/hw2499/etl-engine/blob/main/README.md)
+[![EN doc](https://img.shields.io/badge/document-English-blue.svg)](https://github.com/hw2499/etl-engine/wiki/etl-engine-readme-for-english)
+
 Read from the source data - > (the target data type conversion | data distribution) - > wrote a target data source
 
 # Product overview
