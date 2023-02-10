@@ -974,10 +974,10 @@ func RunScript(dataValue string) (result string, topErr error) {
 <?xml version="1.0" encoding="UTF-8"?>
 <Graph>
  
-  <Node id="CSV_READER_01"   type="CSV_READER" desc="输入节点1" fetchSize="500"  fileURL="d:/demo.csv" startRow="1" fields="field1;field2;field3;field4"  fieldsIndex="0;1;2;3"  >
+  <Node id="CSV_READER_01"   type="CSV_READER" desc="node 1" fetchSize="500"  fileURL="d:/demo.csv" startRow="1" fields="field1;field2;field3;field4"  fieldsIndex="0;1;2;3"  >
   </Node>
  
-    <Node id="OUTPUT_TRASH_01"   type="OUTPUT_TRASH" desc="节点2"  >
+    <Node id="OUTPUT_TRASH_01"   type="OUTPUT_TRASH" desc="node 2"  >
         <BeforeOut>
             <![CDATA[
 package ext
@@ -996,7 +996,7 @@ import (
 func RunScript(dataValue string) (result string, topErr error) {
 	defer func() {
 		if topLevelErr := recover(); topLevelErr != nil {
-			topErr = errors.New("RunScript 捕获致命错误" + topLevelErr.(error).Error())
+			topErr = errors.New("RunScript Capture fatal error" + topLevelErr.(error).Error())
 		} else {
 			topErr = nil
 		}
@@ -1006,7 +1006,7 @@ func RunScript(dataValue string) (result string, topErr error) {
 	return newRows, nil
 }
 
-//接收的是JSON
+//Received is JSON
 func GenLine(dataValue string, db string, rp string, measurement string, fields string, tags string) error {
 	head := "# DML\n# CONTEXT-DATABASE: " + db + "\n# CONTEXT-RETENTION-POLICY: " + rp + "\n\n"
 	line := ""
@@ -1046,7 +1046,7 @@ func GenLine(dataValue string, db string, rp string, measurement string, fields 
 		WriteFileToDB(fileName, txt)
 		err1 := os.Remove(fileName)
 			if err1 != nil {
-				fmt.Println("删除临时文件失败：", fileName)
+				fmt.Println("delete temp file fail：", fileName)
 				return err1
 			}
 	}
@@ -1057,7 +1057,7 @@ func WriteFileToDB(fileName string, txt string) {
 	buf := []byte(txt)
 	err := ioutil.WriteFile(fileName, buf, 0666)
 	if err != nil {
-		fmt.Println("写入文件失败：", err)
+		fmt.Println("write file fail：", err)
 		return
 	} else {
 		cmdLine := "D:/software/influxdb-1.8.10-1/influx.exe  -import -path=" + fileName + " -host 127.0.0.1 -port 58086 -username u1 -password 123456 -precision=ns"
