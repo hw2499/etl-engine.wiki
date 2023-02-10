@@ -26,7 +26,7 @@ Read from the source data - > (the target data type conversion | data distributi
 
 - **etl-designer The address of the designer video player**
 
-`The etl-designer supports OEM publishing`（currently integrated into [etl_crontab](https://github.com/hw2499/etl-engine/wiki/etl-crontab%E8%B0%83%E5%BA%A6)中使用）
+`The etl-designer supports OEM publishing`（currently integrated into [etl_crontab](https://github.com/hw2499/etl-engine/wiki/etl-crontab%E8%B0%83%E5%BA%A6)）
 
 [Video play address](https://www.zhihu.com/zvideo/1556673426865139712?playTime=0.0)
 
