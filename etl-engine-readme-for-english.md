@@ -923,7 +923,7 @@ etl_engine -fileUrl ./global6.xml -logLevel debug arg1=_HW_YYYY-MM-DD0x32hh:mm:s
 ```
 
 # Support for parsing embedded go language
-You can embed your own business logic in the tag `<BeforeOut></BeforeOut>`  of any output node，[更多介绍](https://github.com/hw2499/etl-engine/wiki/%E5%B5%8C%E5%85%A5%E8%84%9A%E6%9C%AC%E5%BC%80%E5%8F%91)
+You can embed your own business logic in the tag `<BeforeOut></BeforeOut>`  of any output node，[More introduction](https://github.com/hw2499/etl-engine/wiki/%E5%B5%8C%E5%85%A5%E8%84%9A%E6%9C%AC%E5%BC%80%E5%8F%91)
 
 - ### Add field
 `Multiple fields can be added and given default values`
