@@ -39,7 +39,7 @@ Read from the source data - > (the target data type conversion | data distributi
 
 #  Functional characteristics
 - Supports cross-platform execution (windows,linux), requires only one executable and one configuration file to run, no other dependencies, lightweight engine.
-- The input/output data source supports influxdb v1, clickhouse, prometheus, elasticsearch, postgresql, mysql, oracle, sqlite, rocketmq, kafka, redis, and excel
+- The input/output data source supports influxdb v1, clickhouse, prometheus, elasticsearch, hadoop（hive）, postgresql, mysql, oracle, sqlite, rocketmq, kafka, redis, and excel
 - Any input node can be combined with any output node, following the pipeline model.
 - To meet service requirements, you can use global variables in configuration files to dynamically update configuration files.
 - Any output node can be embedded in the go language script and parsed to achieve the format conversion function of the output data stream.
@@ -181,7 +181,8 @@ Read from the source data - > (the target data type conversion | data distributi
 `Input node - Read elastic node`
 ## [ELASTIC_WRITER](https://github.com/hw2499/etl-engine/wiki/etl-engine-readme-for-english#elastic_writer-1)
 `Output node - Write elastic node`
-
+## [HIVE_READER](https://github.com/hw2499/etl-engine/wiki/etl-engine-readme-for-english#hive_reader-1)
+`Input Node - Read hive node`
 
 ## Combination mode
 - `Any input node can be connected to any output node`
@@ -764,6 +765,44 @@ values (?,?,?,?,?)]]>
   
       
 ```
+
+## HIVE_READER
+`Input node -Read hive node`
+
+### Authentication 
+
+hive.server2.authentication = NONE <br>
+hive.server2.authentication = KERBEROS
+
+| attribute            | description                                                                                            |
+|---------------|-----------------------------------------------------------------------------------------------|
+| id            | Unique mark                                                                                          |
+| type          | HIVE_READER                                                                               |
+| script        | sqlScript SQL statements                                                                                |
+| fetchSize     | Number of records read per session                                                                                        |
+| dbConnection  |  Data source ID                                                                                            |
+| authFlag      | Authentication type: NONE or KERBEROS, default is NONE                                                             |
+| krb5Principal | Kerberos user name, such as: hive. server2. authentication. kerberos. principal=hive/ _HOST@EXAMPLE.COM Hive in |
+| desc          | description                                                                                           |
+
+
+### sample
+
+```shell
+    <Node id="HIVE_READER_01" dbConnection="CONNECT_01"   
+	type="HIVE_READER" desc="node 1"  fetchSize="100" >
+    <Script name="sqlScript"><![CDATA[
+		 select * from db1.t_u_info  
+]]></Script>
+      </Node>
+      
+          <Connection id="CONNECT_01" 
+          dbURL="127.0.0.1:10000" database="db1" 
+          username="root" password="******" 
+          batchSize="1000" type="HIVE"/>
+      
+```
+
 
 
 
