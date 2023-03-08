@@ -25,7 +25,7 @@ etl-engine -fileUrl <配置文件位置>
 <!-- 
   <Node id="DB_OUTPUT_01" type="DB_OUTPUT_TABLE" desc="写mysql节点1" dbConnection="CONNECT_02" outputFields="f1;f2;f3;f4"  renameOutputFields="C1;C2;C3;C4"  batchSize="1000" >
         <Script name="sqlScript"><![CDATA[
-          insert into HW_U1.T_T_1 (C1,C2,C3,C4) values (?,?,?,?)
+          insert into db1.T_T_1 (C1,C2,C3,C4) values (?,?,?,?)
     ]]></Script>
   </Node>
 -->
