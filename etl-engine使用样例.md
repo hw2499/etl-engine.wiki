@@ -2,9 +2,21 @@
 命令行格式：
 <br>etl-engine -fileUrl <配置文件位置>
 ```shell
-./etl-engine -fileUrl ./db_to_db.grf
+./etl-engine -fileUrl ./db_to_db.grf -logLevel info 
 ```
-# 读数据表 -> 写数据表
+# 样本列表
+- 常用数据源连接
+- [读数据表 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B/_edit#%E8%AF%BB%E6%95%B0%E6%8D%AE%E8%A1%A8---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
+- 读数据表 -> 写excel文件
+- HTTP_INPUT_SERVICE  -> 数据表
+- Kafka -> 数据表
+- 增量对比 -> 数据表
+
+# 样本示例
+
+
+## 读数据表 -> 写数据表
+**读源表(mysql)写目标表(oracle)**
 配置文件db_to_db.grf内容
 ```shell
 
@@ -49,11 +61,11 @@
 
 ```
 
-# 读数据表 -> 写excel文件
-**通过命令行向配置文件传递外部变量,实现动态替换配置文件内容的能力** 
+## 读数据表 -> 写excel文件
+**通过命令行向配置文件传递外部变量,实现动态替换配置文件内容的能力**
 <br>命令行执行：
-<br>.\etl_engine.exe -fileUrl e:\example\db_to_excel.xml `arg2=1000` `arg1=e:\tmp\t_u_info.xlsx`
-<br>配置文件db_to_excel.xml内容
+<br>.\etl_engine.exe -fileUrl e:\example\db_to_excel.grf  `arg2=1000` `arg1=e:\tmp\t_u_info.xlsx`
+<br>配置文件db_to_excel.grf 内容
 ```shell
 <?xml version="1.0" encoding="UTF-8"?>
 <Graph runMode="2">
@@ -90,11 +102,11 @@
 
 ```
 
-# HTTP_INPUT_SERVICE  -> 数据表
-**etl-engine运行后，根据HTTP_INPUT_SERVICE的配置生成一个监听8081端口的阻塞式HTTP服务,服务将接收的数据写到数据表**
+## HTTP_INPUT_SERVICE  -> 数据表
+**etl-engine运行后（阻塞模式），根据HTTP_INPUT_SERVICE的配置生成一个监听8081端口的阻塞式HTTP服务,服务将接收的数据写到数据表**
 <br>命令行执行：
-<br>./etl-engine -fileUrl ./http_to_db.xml 
-<br>配置文件http_to_db.xml内容
+<br>./etl-engine -fileUrl ./http_to_db.grf
+<br>配置文件http_to_db.grf 内容
 ```shell
 
 <?xml version="1.0" encoding="UTF-8"?>
@@ -172,6 +184,168 @@ func RunScript(dataValue string) (result string, topErr error) {
 </Graph>
 
 ```
+
+
+## Kafka -> 数据表
+
+**etl-engine运行后（阻塞模式），根据MQ_CONSUMER的配置生成一个消费者服务,消费者将消费的数据写到数据表**
+<br>命令行执行：
+<br>./etl-engine -fileUrl ./kafkamq_to_db.grf
+<br>配置文件kafkamq_to_db.grf 内容
+
+```shell
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Graph>
+
+    <Node id="MQ_CONSUMER_01" type="MQ_CONSUMER" flag="KAFKA" 
+    nameServer="127.0.0.1:18081" 
+    group="group_10" 
+    topic="out_event_user_info" 
+    listenerFlag="2">
+    </Node>
+
+
+  <Node id="DB_OUTPUT_01" type="DB_OUTPUT_TABLE" desc="写mysql节点1" 
+  dbConnection="CONNECT_01" 
+  outputFields="device;time;value;writetime"  
+  renameOutputFields="device;time;value;writetime"  
+  batchSize="1000" >
+
+        <Script name="sqlScript"><![CDATA[
+          insert into t_device_info1 (device,time,value,writetime) values (?,?,?,?)
+    ]]></Script>
+
+        <BeforeOut>
+            <![CDATA[
+package ext
+import (
+	"errors"
+	"fmt"
+	"strconv"
+	"time"
+	"github.com/tidwall/gjson"
+	"github.com/tidwall/sjson"
+	"etl-engine/etl/tool/extlibs/common"
+)
+func RunScript(dataValue string) (result string, topErr error) {
+	
+	newRows := ""
+	rows := gjson.Get(dataValue, "rows")
+	for _, row := range rows.Array() {
+	 	tmpStr := gjson.Get(row.String(),"Value").String()//解析kafka消息内容
+ 		device := gjson.Get(tmpStr,"device").String()
+ 		value := gjson.Get(tmpStr,"value").String()
+ 		time := gjson.Get(tmpStr,"time").String()
+
+		writetime:= common.GetSystemTimeFormatExt("YYYY-MM-DD hh:mm:ss")//调用系统函数
+
+		tmpStr, _ = sjson.Set(row.String(), "device", device) //从消息中解析device内容并增加字段
+		tmpStr, _ = sjson.Set(tmpStr, "value", value)         //从消息中解析value内容并增加字段
+		tmpStr, _ = sjson.Set(tmpStr, "time", time)           //从消息中解析time内容并增加字段
+		tmpStr, _ = sjson.Set(tmpStr, "writetime", writetime) //调用系统函数增加字段
+		newRows, _ = sjson.SetRaw(newRows, "rows.-1", tmpStr)
+	}
+	fmt.Println(newRows)
+	return newRows, nil
+}
+
+                   ]]>
+        </BeforeOut>
+
+  </Node>
+
+
+    <Metadata id="METADATA_02">
+        <Field name="device" type="int" default="0" nullable="false"/> 
+        <Field name="value" type="float" default="0" nullable="false"/> 
+        <Field name="time" type="string" default="0" nullable="false"/> 
+		<Field name="writetime" type="string" default="0" nullable="false"/> 
+
+    </Metadata>
+  <Line id="LINE_04" type="STANDARD" from="MQ_CONSUMER_01" to="DB_OUTPUT_01" order="1" metadata="METADATA_02"></Line>
+
+  <Connection id="CONNECT_01" dbURL="127.0.0.1:3306" database="db1" username="root" password="******" batchSize="10000" type="MYSQL"/>
+
+</Graph>
+
+
+```
+
+
+## 增量对比 -> 数据表
+**将源表(mysql)与目标表(oracle)进行增量对比，并将差异化数据变更到目标表(oracle)**<br>
+**由于是在内存中对比数据，具体实施时注意对比数据量级，避免长时间等待。**
+<br>命令行执行：
+<br>./etl-engine -fileUrl ./increment_mysql_to_oracle.grf
+<br>配置文件increment_mysql_to_oracle.grf 内容
+
+```shell
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Graph>
+	
+    <Node id="INCREMENT_01" type="INCREMENT"   
+		inputSourceConnection="CONNECT_1"
+		inputTargetConnection="CONNECT_2"
+		inputSourceSQL="select * from t_s_1 where (f1&gt;=1 and f1&lt;=1000) order by f1 asc "
+		inputTargetSQL="select * from t_t_1 where (C1&gt;=1 and C1&lt;=1000) order by C1 asc "
+		
+		outputToCopyStream="false"
+
+		outputInsertConnection="CONNECT_2"
+		outputUpdateConnection="CONNECT_2"
+		outputDeleteConnection="CONNECT_2"
+		
+		outputInsertSQL="insert into t_t_1 (C1,C2,C3,C4) values (:1,:2,:3,:4)"
+		outputUpdateSQL="update t_t_1 set C3=:1 ,C4=:2,C2=:3 where C1=:4"
+		outputDeleteSQL="delete from t_t_1 where C1=:1"
+
+		outputInsertFields="C1;C2;C3;C4"
+		outputUpdateFields="C3;C4;C2;C1"
+		outputDeleteFields="C1"
+
+		outputInsertMetadata="METADATA_2"
+		outputUpdateMetadata="METADATA_2"
+		outputDeleteMetadata="METADATA_2"
+
+		inputSourcePrimaryKey="f1"
+		inputSourceCompareKey="f2;f3"
+		inputSourceMappingKey="f4"
+		inputSourceFetchSize="1000"
+
+		inputTargetPrimaryKey="C1"
+		inputTargetCompareKey="C2;C3"
+		inputTargetMappingKey="C4"
+
+		mustConvertMetadata="false"
+	></Node>
+
+    <Node id="OUTPUT_TRASH_01"   type="OUTPUT_TRASH" desc="垃圾桶节点1"  > </Node>
+    <Line id="LINE_01" type="STANDARD" from="INCREMENT_01" to="OUTPUT_TRASH_01" order="1" metadata="METADATA_2"></Line>
+	<Metadata id="METADATA_1" sortId="1">
+        <Field name="f1" type="int" default="" nullable="true"/>
+        <Field name="f2" type="string" default="" nullable="true"/>
+        <Field name="f3" type="float" default="" nullable="true"/>
+        <Field name="f4" type="string" default="" nullable="true"/>
+    </Metadata>
+	<Metadata id="METADATA_2" sortId="1">
+        <Field name="C1" type="int" default="" nullable="true"/>
+        <Field name="C2" type="string" default="" nullable="true"/>
+        <Field name="C3" type="float" default="" nullable="true"/>
+        <Field name="C4" type="string" default="" nullable="true"/>
+    </Metadata>
+
+    <Connection   id="CONNECT_1" type="MYSQL" dbURL="127.0.0.1:3306" database="db1" username="root" password="******" token="" org=""/>
+    <Connection   id="CONNECT_2" type="ORACLE" dbURL="127.0.0.1:1521" database="orcl" username="hw_u1" password="******" token="" org=""/>
+</Graph>
+
+
+
+```
+
+
+
 
 
 
