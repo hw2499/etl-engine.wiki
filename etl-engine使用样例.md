@@ -1,11 +1,11 @@
 # 如何使用
 命令行格式：
-<br>etl-engine -fileUrl <配置文件位置>
+<br>etl-engine -fileUrl <配置文件位置> -logLevel <日志级别>
 ```shell
 ./etl-engine -fileUrl ./db_to_db.grf -logLevel info 
 ```
 # 样本列表
-- [常用数据源连接]()
+- [常用数据源连接](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E6%BA%90%E8%BF%9E%E6%8E%A5)
 - [读数据表 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%AF%BB%E6%95%B0%E6%8D%AE%E8%A1%A8---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [读数据表 -> 写excel文件](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%AF%BB%E6%95%B0%E6%8D%AE%E8%A1%A8---%E5%86%99excel%E6%96%87%E4%BB%B6)
 - [HTTP_INPUT_SERVICE  -> 数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#http_input_service----%E6%95%B0%E6%8D%AE%E8%A1%A8)
