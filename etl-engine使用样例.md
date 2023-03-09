@@ -6,7 +6,7 @@
 ```
 # 样本列表
 - 常用数据源连接
-- [读数据表 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B/_edit#%E8%AF%BB%E6%95%B0%E6%8D%AE%E8%A1%A8---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
+- [读数据表 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%AF%BB%E6%95%B0%E6%8D%AE%E8%A1%A8---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - 读数据表 -> 写excel文件
 - HTTP_INPUT_SERVICE  -> 数据表
 - Kafka -> 数据表
