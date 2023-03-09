@@ -198,8 +198,32 @@ func RunScript(dataValue string) (result string, topErr error) {
     <Connection sortId="1" id="CONNECT_01" type="MYSQL" dbURL="127.0.0.1:3306" database="db1" username="root" password="******" token="" org=""/>
 </Graph>
 
-```
 
+```
+PostMan工具测试
+```shell
+
+
+     选择 POST 方式
+     URL: http://127.0.0.1:8081/etlEngineService
+     Headers选项:
+          KEY录入 Content-Type
+          VALUE录入 x-www-form-urlencoded
+     Body选项:
+          KEY录入 jsondata
+          VALUE录入
+			"rows":[
+				{"device":"设备编码001","value":"20.9","time":"19:00:01","writetime":"2022-02-01 19:00:01"},
+				{"device":"设备编码002","value":"19.1","time":"19:00:02","writetime":"2022-02-01 19:00:02"}
+			]
+
+     注意:必须传递KEY为rows的数组结构
+
+     Authorization选项:
+	TYPE选择Basic Auth
+        Username和Password根据实际情况录入
+
+```
 
 ## Kafka -> 数据表
 
