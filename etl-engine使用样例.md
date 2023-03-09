@@ -5,7 +5,7 @@
 ./etl-engine -fileUrl ./db_to_db.grf -logLevel info 
 ```
 # 样本列表
-- 常用数据源连接
+- [常用数据源连接]()
 - [读数据表 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%AF%BB%E6%95%B0%E6%8D%AE%E8%A1%A8---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [读数据表 -> 写excel文件](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%AF%BB%E6%95%B0%E6%8D%AE%E8%A1%A8---%E5%86%99excel%E6%96%87%E4%BB%B6)
 - [HTTP_INPUT_SERVICE  -> 数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#http_input_service----%E6%95%B0%E6%8D%AE%E8%A1%A8)
@@ -14,6 +14,21 @@
 
 # 样本示例
 
+## 常用数据源连接
+
+```shell
+
+    <Connection id="CONNECT_01" dbURL="http://127.0.0.1:58086" database="db1" username="user1" password="******" token=" " org="hw"  type="INFLUXDB_V1"/>
+    <Connection id="CONNECT_02" dbURL="127.0.0.1:19000" database="db1" username="user1" password="******" batchSize="1000" type="CLICKHOUSE"/> 
+    <Connection id="CONNECT_03" dbURL="127.0.0.1:3306" database="db1" username="user1" password="******"  batchSize="1000" type="MYSQL"/>
+    <Connection id="CONNECT_04"  database="d:/sqlite_db1.db"  batchSize="10000" type="SQLITE"/>  
+    <Connection id="CONNECT_05" dbURL="127.0.0.1:10000" database="db1" username="root" password="b" batchSize="1000" type="HIVE"/>
+    <Connection id="CONNECT_06" dbURL="127.0.0.1:5432" database="db_1" username="u1" password="******" batchSize="1000" type="POSTGRES" />
+    <Connection id="CONNECT_07" dbURL="http://127.0.0.1:9200" database="db1" username="elastic" password="******" batchSize="1000" type="ELASTIC"/>
+	<Connection id="CONNECT_08" dbURL="127.0.0.1:1521" database="orcl" username="c##u1" password="******"  batchSize="1000" type="ORACLE" />
+
+
+```
 
 ## 读数据表 -> 写数据表
 **读源表(mysql)写目标表(oracle)**
