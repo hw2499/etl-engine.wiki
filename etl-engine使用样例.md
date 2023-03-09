@@ -31,8 +31,10 @@
 ```
 
 ## 读数据表 -> 写数据表
-**读源表(mysql)写目标表(oracle)**<br>
-配置文件db_to_db.grf内容
+**读源表(mysql)写目标表(oracle)**
+<br>命令行执行：
+<br>.\etl_engine.exe -fileUrl e:\example\db_to_db.grf  
+<br>配置文件db_to_db.grf内容
 ```shell
 
 <?xml version="1.0" encoding="UTF-8"?>
