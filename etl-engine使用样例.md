@@ -120,9 +120,12 @@
 ```
 
 ## HTTP_INPUT_SERVICE  -> 数据表
-**etl-engine运行后（阻塞模式），根据HTTP_INPUT_SERVICE的配置生成一个监听8081端口的阻塞式HTTP服务,服务将接收的数据写到数据表**
+**etl-engine运行后（阻塞模式），根据HTTP_INPUT_SERVICE的配置生成一个监听8081端口的阻塞式HTTP服务,<br>服务将接收的数据写到数据表**
 <br>命令行执行：
-<br>./etl-engine -fileUrl ./http_to_db.grf
+<br>
+```shell
+./etl-engine -fileUrl ./http_to_db.grf
+```
 <br>配置文件http_to_db.grf 内容
 ```shell
 
