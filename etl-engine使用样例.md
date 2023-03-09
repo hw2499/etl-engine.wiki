@@ -33,7 +33,10 @@
 ## 读数据表 -> 写数据表
 **读源表(mysql)写目标表(oracle)**
 <br>命令行执行：
-<br>.\etl_engine.exe -fileUrl e:\example\db_to_db.grf  
+<br>
+```shell
+.\etl_engine.exe -fileUrl e:\example\db_to_db.grf  
+```
 <br>配置文件db_to_db.grf内容
 ```shell
 
@@ -81,7 +84,10 @@
 ## 读数据表 -> 写excel文件
 **通过命令行向配置文件传递外部变量,实现动态替换配置文件内容的能力**
 <br>命令行执行：
-<br>.\etl_engine.exe -fileUrl e:\example\db_to_excel.grf  `arg2=1000` `arg1=e:\tmp\t_u_info.xlsx`
+<br>
+```shell
+.\etl_engine.exe -fileUrl e:\example\db_to_excel.grf  `arg2=1000` `arg1=e:\tmp\t_u_info.xlsx`
+```
 <br>配置文件db_to_excel.grf 内容
 ```shell
 <?xml version="1.0" encoding="UTF-8"?>
@@ -234,7 +240,10 @@ PostMan工具测试
 
 **etl-engine运行后（阻塞模式），根据MQ_CONSUMER的配置生成一个消费者服务,消费者将消费的数据写到数据表**
 <br>命令行执行：
-<br>./etl-engine -fileUrl ./kafkamq_to_db.grf
+<br>
+```shell
+./etl-engine -fileUrl ./kafkamq_to_db.grf
+```
 <br>配置文件kafkamq_to_db.grf 内容
 
 ```shell
@@ -321,7 +330,10 @@ func RunScript(dataValue string) (result string, topErr error) {
 **将源表(mysql)与目标表(oracle)进行增量对比，并将差异化数据变更到目标表(oracle)**<br>
 **由于是在内存中对比数据，具体实施时注意对比数据量级，避免长时间等待。**
 <br>命令行执行：
-<br>./etl-engine -fileUrl ./increment_mysql_to_oracle.grf
+<br>
+```shell
+./etl-engine -fileUrl ./increment_mysql_to_oracle.grf
+```
 <br>配置文件increment_mysql_to_oracle.grf 内容
 
 ```shell
