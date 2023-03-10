@@ -12,6 +12,48 @@
 - [Kafka -> 数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#kafka---%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [增量对比 -> 数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E5%A2%9E%E9%87%8F%E5%AF%B9%E6%AF%94---%E6%95%B0%E6%8D%AE%E8%A1%A8)
 
+# 测试样本表结构
+
+```shell
+//--- mysql 表 ---//
+
+CREATE TABLE `t_s_1` (
+  `f1` INT(11) NOT NULL,
+  `f2` VARCHAR(50) DEFAULT NULL,
+  `f3` FLOAT DEFAULT NULL,
+  `f4` VARCHAR(50) DEFAULT NULL
+) 
+
+
+CREATE TABLE `t_t_1` (
+  `c1` INT(50) NOT NULL,
+  `c2` VARCHAR(50) DEFAULT NULL,
+  `c3` FLOAT DEFAULT NULL,
+  `c4` VARCHAR(50) DEFAULT NULL
+) 
+
+CREATE TABLE `t_device_info1` (
+  `device` INT(11) DEFAULT NULL,
+  `value` FLOAT DEFAULT NULL,
+  `time` VARCHAR(100) DEFAULT NULL,
+  `writetime` VARCHAR(100) DEFAULT NULL
+) 
+
+//---  oracle 表 ---// 
+
+CREATE TABLE "HW_U1"."T_T_1" 
+   (	
+    "C1" NUMBER(*,0), 
+	"C2" VARCHAR2(100), 
+	"C3" FLOAT(126), 
+	"C4" VARCHAR2(100), 
+	 CONSTRAINT "T_T_1_PK" PRIMARY KEY ("C1")
+   )
+
+```
+
+
+
 # 样本示例
 
 ## 常用数据源连接
