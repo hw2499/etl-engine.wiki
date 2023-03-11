@@ -128,7 +128,7 @@ CREATE TABLE "HW_U1"."T_T_1"
 <br>命令行执行：
 <br>
 ```shell
-.\etl_engine.exe -fileUrl e:\example\db_to_excel.grf  `arg2=1000` `arg1=e:\tmp\t_u_info.xlsx`
+.\etl_engine.exe -fileUrl e:\example\db_to_excel.grf  arg2=1000 arg1=e:\tmp\t_u_info.xlsx
 ```
 <br>配置文件db_to_excel.grf 内容
 ```shell
@@ -266,8 +266,8 @@ PostMan工具测试
           KEY录入 jsondata
           VALUE录入
 			"rows":[
-				{"device":"设备编码001","value":"20.9","time":"19:00:01","writetime":"2022-02-01 19:00:01"},
-				{"device":"设备编码002","value":"19.1","time":"19:00:02","writetime":"2022-02-01 19:00:02"}
+				{"device":"1","value":"20.9","time":"19:00:01","writetime":"2022-02-01 19:00:01"},
+				{"device":"2","value":"19.1","time":"19:00:02","writetime":"2022-02-01 19:00:02"}
 			]
 
      注意:必须传递KEY为rows的数组结构
@@ -365,6 +365,10 @@ func RunScript(dataValue string) (result string, topErr error) {
 </Graph>
 
 
+```
+Kafka生产者消费体样本
+```shell
+   "{\"device\":\"1\",\"time\":\"20220602\",\"value\":\"001\"}"
 ```
 
 
