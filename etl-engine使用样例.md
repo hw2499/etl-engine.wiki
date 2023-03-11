@@ -366,7 +366,7 @@ func RunScript(dataValue string) (result string, topErr error) {
 
 
 ```
-Kafka生产者消费体样本
+Kafka生产者消息体样本
 ```shell
    "{\"device\":\"1\",\"time\":\"20220602\",\"value\":\"001\"}"
 ```
