@@ -375,6 +375,7 @@ Kafka生产者消息体样本
 ## 增量对比 -> 数据表
 **将源表(mysql)与目标表(oracle)进行增量对比，并将差异化数据变更到目标表(oracle)**<br>
 **由于是在内存中对比数据，具体实施时注意对比数据量级，避免长时间等待。**
+<br>[场景介绍](https://cloud.tencent.com/developer/article/2240083)
 <br>命令行执行：
 <br>
 ```shell
