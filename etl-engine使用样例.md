@@ -8,9 +8,10 @@
 - [常用数据源连接](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E6%BA%90%E8%BF%9E%E6%8E%A5)
 - [读数据表 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%AF%BB%E6%95%B0%E6%8D%AE%E8%A1%A8---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [读数据表 -> 写excel文件](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%AF%BB%E6%95%B0%E6%8D%AE%E8%A1%A8---%E5%86%99excel%E6%96%87%E4%BB%B6)
-- [HTTP_INPUT_SERVICE  -> 数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#http_input_service----%E6%95%B0%E6%8D%AE%E8%A1%A8)
-- [Kafka -> 数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#kafka---%E6%95%B0%E6%8D%AE%E8%A1%A8)
-- [增量对比 -> 数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E5%A2%9E%E9%87%8F%E5%AF%B9%E6%AF%94---%E6%95%B0%E6%8D%AE%E8%A1%A8)
+- [HTTP_INPUT_SERVICE  -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#http_input_service----%E6%95%B0%E6%8D%AE%E8%A1%A8)
+- [Kafka -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#kafka---%E6%95%B0%E6%8D%AE%E8%A1%A8)
+- [增量对比 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E5%A2%9E%E9%87%8F%E5%AF%B9%E6%AF%94---%E6%95%B0%E6%8D%AE%E8%A1%A8)
+- [Hive -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#hive---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
 
 # 测试样本表结构
 
@@ -49,6 +50,17 @@ CREATE TABLE "HW_U1"."T_T_1"
 	"C4" VARCHAR2(100), 
 	 CONSTRAINT "T_T_1_PK" PRIMARY KEY ("C1")
    )
+
+//--- hive 表 ---//
+
+create  table  t_u_info(
+    uuid string,
+    name string,
+    height float,
+    writetime string
+)  
+row  format  delimited  fields   terminated  by  '\t';
+
 
 ```
 
@@ -167,7 +179,7 @@ CREATE TABLE "HW_U1"."T_T_1"
 
 ```
 
-## HTTP_INPUT_SERVICE  -> 数据表
+## HTTP_INPUT_SERVICE  -> 写数据表
 **etl-engine运行后（阻塞模式），根据HTTP_INPUT_SERVICE的配置生成一个监听8081端口的阻塞式HTTP服务,<br>服务将接收的数据写到数据表**
 <br>命令行执行：
 <br>
@@ -278,7 +290,7 @@ PostMan工具测试
 
 ```
 
-## Kafka -> 数据表
+## Kafka -> 写数据表
 
 **etl-engine运行后（阻塞模式），根据MQ_CONSUMER的配置生成一个消费者服务,消费者将消费的数据写到数据表**
 <br>命令行执行：
@@ -447,8 +459,52 @@ Kafka生产者消息体样本
 
 ```
 
+## Hive -> 写数据表
+**读Hadoop生态Hive源表写目标表**
+<br>命令行执行：
+<br>
+```shell
+./etl-engine -fileUrl ./hive_to_mysql.grf
+```
+<br>配置文件hive_to_mysql.grf 内容
+
+```shell
+<?xml version="1.0" encoding="UTF-8"?>
+<Graph>
+
+    <Node id="HIVE_READER_01" dbConnection="CONNECT_02"   
+	type="HIVE_READER" desc="读Hive节点1"  fetchSize="1000" >
+    <Script name="sqlScript"><![CDATA[
+		 select uuid,name,height,writetime from db_hive_edu.t_u_info  
+]]></Script>
+      </Node>
+ 
+  <Node id="DB_OUTPUT_01" type="DB_OUTPUT_TABLE" desc="写数据表节点1" dbConnection="CONNECT_01" outputFields="uuid;name;height;writetime"  renameOutputFields="uuid;name;height;writetime"  >
+
+        <Script name="sqlScript"><![CDATA[
+          insert into db1.t_hive_u_info (uuid,name,height,writetime) values (?,?,?,?)
+    ]]></Script>
+  </Node>
 
 
+  <Line id="LINE_01" type="STANDARD" from="HIVE_READER_01" to="DB_OUTPUT_01" order="0" metadata="METADATA_01"></Line>
+
+  <Metadata id="METADATA_01">
+    <Field name="uuid" type="int" default="-1" nullable="false"/>
+    <Field name="name" type="string" default="-1" nullable="false"/>
+    <Field name="height" type="float" default="-1" nullable="false"/>
+     <Field name="writetime" type="string" default="-1" nullable="false"/>
+  </Metadata>
+
+    <Connection id="CONNECT_02" dbURL="hadoop01:10000" database="db_hive_edu" username="Administrator" password="******" batchSize="1000" type="HIVE"/>
+
+	<Connection id="CONNECT_01" dbURL="127.0.0.1:3306" database="db1" username="root" password="******" batchSize="1000" type="MYSQL"/>
+
+   <!--  
+     <Connection sortId="1" id="CONNECT_1" type="ORACLE" dbURL="127.0.0.1:1521" database="orcl" username="c##u1" password="******" />
+   -->
+</Graph>
+```
 
 
 
