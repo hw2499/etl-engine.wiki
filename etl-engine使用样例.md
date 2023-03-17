@@ -40,6 +40,14 @@ CREATE TABLE `t_device_info1` (
   `writetime` VARCHAR(100) DEFAULT NULL
 ) 
 
+CREATE TABLE `t_hive_u_info` (
+  `uuid` INT(10) NOT NULL,
+  `name` VARCHAR(30) DEFAULT NULL,
+  `height` DECIMAL(10,2) DEFAULT NULL,
+  `writetime` VARCHAR(20) DEFAULT NULL,
+  PRIMARY KEY (`uuid`)
+)  
+
 //---  oracle 表 ---// 
 
 CREATE TABLE "HW_U1"."T_T_1" 
