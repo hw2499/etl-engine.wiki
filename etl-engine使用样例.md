@@ -12,6 +12,7 @@
 - [Kafka -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#kafka---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [增量对比 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E5%A2%9E%E9%87%8F%E5%AF%B9%E6%AF%94---%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [Hive -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#hive---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
+- [融合查询 -> 写数据表]
 
 # 测试样本表结构
 
@@ -47,6 +48,49 @@ CREATE TABLE `t_hive_u_info` (
   `writetime` VARCHAR(20) DEFAULT NULL,
   PRIMARY KEY (`uuid`)
 )  
+
+//--- 融合查询样表 --- // 
+CREATE TABLE t_order_info (
+  o_id VARCHAR(32) NOT NULL,
+  u_id VARCHAR(32),
+  p_id VARCHAR(32),
+  o_price FLOAT,
+  o_money FLOAT,
+  o_number INT,
+  o_writetime VARCHAR(19),
+  PRIMARY KEY (o_id)
+);
+
+CREATE TABLE t_user_info (
+  u_id VARCHAR(32) NOT NULL,
+  u_name VARCHAR(32),
+  u_phone VARCHAR(20),
+  PRIMARY KEY (u_id)
+);
+
+CREATE TABLE t_product_info (
+  p_id VARCHAR(32) NOT NULL,
+  p_name VARCHAR(32),
+  p_contacts VARCHAR(50),
+  p_desc VARCHAR(100),
+  PRIMARY KEY (p_id)
+);
+
+
+CREATE TABLE t_u_o_p_info (
+  u_id VARCHAR(32) ,
+  u_name VARCHAR(32),
+  u_phone VARCHAR(20),
+  o_id VARCHAR(32) ,
+  o_price FLOAT,
+  o_number INT,
+  o_money FLOAT,
+  o_writetime VARCHAR(19),
+  p_id  VARCHAR(32) ,
+  p_name  VARCHAR(32) ,
+  p_contacts  VARCHAR(50) ,
+  p_desc  VARCHAR(100)
+);
 
 //---  oracle 表 ---// 
 
@@ -515,5 +559,66 @@ Kafka生产者消息体样本
 ```
 
 
+## 融合查询 -> 写数据表
+
+**读多种类型数据库表读取维表和事实表,根据各业务表id进行关联查询,最终将关联结果写入目标表(或文件)**
+<br>命令行执行：
+<br>
+```shell
+./etl-engine -fileUrl ./federation_to_mysql.grf
+```
+<br>配置文件federation_to_mysql.grf 内容
+
+```shell
+<?xml version="1.0" encoding="UTF-8"?>
+<Graph desc="融合查询1">
+	
+    <Node id="FEDERATION_READER_01" type="FEDERATION_READER"   
+		factTableConnectionId="CONNECT_01"
+		
+		factTableQueryFetchSize="100"
+		factTableQuery="select o_id,u_id,p_id,o_price,o_number,o_money,o_writetime from t_order_info ORDER BY  CAST(SUBSTRING(o_id,3) AS UNSIGNED)  ASC"
+
+		dimensionTableConnectionIds="CONNECT_01;CONNECT_01"
+		
+		dimensionTableQuery="select u_id,u_name,u_phone from t_user_info ORDER BY  CAST(SUBSTRING(u_id,3) AS UNSIGNED)  ASC ;select p_id,p_name,p_contacts,p_desc from t_product_info ORDER BY  CAST(SUBSTRING(p_id,3) AS UNSIGNED)  ASC "
+
+		federationTableAliasName="t_o;t_u;t_p"
+		federationQuery="SELECT t_u.u_id,t_u.u_name,t_u.u_phone,t_o.o_id,t_o.o_price,t_o.o_number,t_o.o_money,t_o.o_writetime,t_p.p_id,t_p.p_name,t_p.p_contacts,t_p.p_desc  FROM  t_u inner JOIN  t_o  ON t_o.u_id=t_u.u_id inner JOIN  t_p ON t_o.p_id=t_p.p_id ORDER BY  INTEGER(SUBSTRING(t_u.u_id,3))  ASC "
+
+	></Node>
+	  <Node id="DB_OUTPUT_01" type="DB_OUTPUT_TABLE" desc="写节点1" dbConnection="CONNECT_01" outputFields="u_id;u_name;u_phone;o_id;o_price;o_number;o_money;o_writetime;p_id;p_name;p_contacts;p_desc"  renameOutputFields="u_id;u_name;u_phone;o_id;o_price;o_number;o_money;o_writetime;p_id;p_name;p_contacts;p_desc"  batchSize="1000"  >
 
 
+        <Script name="sqlScript"><![CDATA[
+
+           insert into db1.t_u_o_p_info (u_id,u_name,u_phone,o_id,o_price,o_number,o_money,o_writetime,p_id,p_name,p_contacts,p_desc) values (?,?,?,?,?,?,?,?,?,?,?,?)
+    ]]></Script>
+	  </Node>
+
+
+ 
+    <Line id="LINE_01" type="STANDARD" from="FEDERATION_READER_01" to="DB_OUTPUT_01" order="1" metadata="METADATA_1"></Line>
+
+	
+	<Metadata id="METADATA_1" sortId="1">
+        <Field name="u_id" type="string" default="" nullable="true"/>
+        <Field name="u_name" type="string" default="" nullable="true"/>
+        <Field name="u_phone" type="string" default="" nullable="true"/>
+        <Field name="o_id" type="string" default="" nullable="true"/>
+		<Field name="o_price" type="float" default="0" nullable="false"/>
+		<Field name="o_number" type="int" default="0" nullable="false"/>
+		<Field name="o_money" type="float" default="0" nullable="false"/>
+		<Field name="o_writetime" type="string" default="" nullable="true"/>
+		<Field name="p_id" type="string" default="" nullable="true"/>
+		<Field name="p_name" type="string" default="" nullable="true"/>
+		<Field name="p_contacts" type="string" default="" nullable="true"/>
+		<Field name="p_desc" type="string" default="" nullable="true"/>
+
+    </Metadata>
+
+    <Connection sortId="1" id="CONNECT_01" type="MYSQL" dbURL="127.0.0.1:3306" database="db1" username="root" password="mysql" token="" org=""/>
+</Graph>
+
+
+```
