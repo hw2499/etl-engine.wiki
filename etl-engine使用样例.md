@@ -12,7 +12,7 @@
 - [Kafka -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#kafka---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [增量对比 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E5%A2%9E%E9%87%8F%E5%AF%B9%E6%AF%94---%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [Hive -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#hive---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
-- [融合查询 -> 写数据表]
+- [融合查询 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%9E%8D%E5%90%88%E6%9F%A5%E8%AF%A2---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
 
 # 测试样本表结构
 
@@ -561,7 +561,7 @@ Kafka生产者消息体样本
 
 ## 融合查询 -> 写数据表
 
-**读多种类型数据库表读取维表和事实表,根据各业务表id进行关联查询,最终将关联结果写入目标表(或文件)**
+**读多种类型数据库表(维表和事实表),根据各业务表id进行关联查询,最终将关联结果写入目标表(或文件)**
 <br>命令行执行：
 <br>
 ```shell
