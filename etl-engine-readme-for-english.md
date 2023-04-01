@@ -2,7 +2,11 @@
 [![CN doc](https://img.shields.io/badge/文档-中文版-blue.svg)](https://github.com/hw2499/etl-engine/blob/main/README.md)
 [![EN doc](https://img.shields.io/badge/document-English-blue.svg)](https://github.com/hw2499/etl-engine/wiki/etl-engine-readme-for-english)
 
-Read from the source data - > (the target data type conversion | data distribution) - > wrote a target data source
+Batch stream integrated data exchange engine
+
+Realize reading data from the source ->(target data type conversion | data distribution) ->writing to the target data source
+
+Support fusion computing queries during data stream transmission
 
 # Product overview
 - Products are composed of etl-engine engine, etl-designer cloud designer and etl-crontab scheduling.
@@ -11,7 +15,7 @@ Read from the source data - > (the target data type conversion | data distributi
 - The ETl-crontab scheduling designer is responsible for executing the specified etl task according to the time cycle. The ETL-crontab scheduling also provides the function of querying etl task execution logs.
 - Three parts form an etl solution that can be integrated into any usage scenario.
 
-[Product details](https://pan.baidu.com/s/14XUTpfz3vy4Ij2X9SHvmCA?pwd=pevv)
+[Product details](https://pan.baidu.com/s/1zXVCdHw5i4z1K6kytK6Egw?pwd=ccje)
 
 [High availability introduction](https://pan.baidu.com/s/1xfJ25KI4KH6ZMEW3sZ5HlA?pwd=36be)
 
@@ -19,7 +23,7 @@ Read from the source data - > (the target data type conversion | data distributi
 # Resource address
 - **etl-engine Download address**
 
-`The last compile time of the current version is 20230127`
+`The last compile time of the current version is 20230310`
 
 [Download address](https://github.com/hw2499/etl-engine/releases)
 
