@@ -41,6 +41,10 @@ Support fusion computing queries during data stream transmission
 
 [etl_crontab Instructions](https://github.com/hw2499/etl-engine/wiki/etl-crontab%E8%B0%83%E5%BA%A6)
 
+- **Sample etl-engine configuration file**
+
+[Example of using etl-engine](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B)
+
 #  Functional characteristics
 - Supports cross-platform execution (windows,linux), requires only one executable and one configuration file to run, no other dependencies, lightweight engine.
 - The input/output data source supports influxdb v1, clickhouse, prometheus, elasticsearch, hadoop（hive）, postgresql, mysql, oracle, sqlite, rocketmq, kafka, redis, and excel
