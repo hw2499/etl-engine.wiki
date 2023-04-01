@@ -49,6 +49,9 @@ Support fusion computing queries during data stream transmission
 - Supports cross-platform execution (windows,linux), requires only one executable and one configuration file to run, no other dependencies, lightweight engine.
 - The input/output data source supports influxdb v1, clickhouse, prometheus, elasticsearch, hadoop（hive）, postgresql, mysql, oracle, sqlite, rocketmq, kafka, redis, and excel
 - Any input node can be combined with any output node, following the pipeline model.
+- Support data fusion queries across multiple types of databases.
+- Support data fusion calculation queries with multiple types of databases during message flow data transmission.
+- The data fusion query syntax follows the ANSI SQL standard.
 - To meet service requirements, you can use global variables in configuration files to dynamically update configuration files.
 - Any output node can be embedded in the go language script and parsed to achieve the format conversion function of the output data stream.
 - Supports secondary development at the node level. By configuring custom nodes and configuring go language scripts on custom nodes, various functions can be extended and implemented.
