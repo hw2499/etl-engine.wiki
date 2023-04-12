@@ -64,22 +64,25 @@ Support fusion computing queries during data stream transmission
 
 - Any combination of input and output
 
-![输入输出](https://i.postimg.cc/yxYHLv3y/input-output.png)
+![输入输出](https://i.postimg.cc/VkK28rDc/input-output-1.png)
 - Parsing embedded scripting language facilitates format conversion
 
-![支持嵌入脚本语言](https://i.postimg.cc/gJM5nn6d/script.png)
+![支持嵌入脚本语言](https://i.postimg.cc/fTLxPVtd/script-1.png)
 - Data stream replication facilitates multiplexing
 
-![数据流复制](https://i.postimg.cc/9FY9RMc3/copy-stream.png)
+![数据流复制](https://i.postimg.cc/tRSjbcTc/copy-stream-1.png)
 
 - Custom nodes facilitate various operations
 
-![自定义节点](https://i.postimg.cc/Dz1gGtVZ/custom-node.png)
+![自定义节点](https://i.postimg.cc/59hMjCB5/custom-node-1.png)
 
 - Transition nodes facilitate various transformations
 
-![转换节点](https://i.postimg.cc/tT6xKygt/transform.png)
+![转换节点](https://i.postimg.cc/fLbMjQyx/transform-1.png)
 
+- Streaming batch integrated query
+<br>Supports multi-source input, memory computing, and fused output<br>
+![流批一体融合查询](https://i.postimg.cc/W3MZMjJ5/fedreation-1.png)
 
 # Scheduling integration scheme
 
