@@ -13,6 +13,7 @@
 3. etl_crontab支持执行过程中，失败情况通过http/https协议发送预警功能（根据用户需求提供sms发送预警）。
 4. etl_crontab支持集中模式部署和分离模式部署两种场景，方便用户根据实际场景进行集成。
 5. etl_crontab为实现高可用，支持自动向consul进行服务注册。
+6. etl_crontab支持浏览http|mq 阻塞式服务的心跳轨迹。
 
 # 执行方式
 ```shell
