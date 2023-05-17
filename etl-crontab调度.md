@@ -62,6 +62,14 @@ auth.type=file
 auth.username=admin
 auth.password=paI+Td8SvwQtpZwOsIyO6Q==
 auth.key=hskj_123456_hskj
+auth.usetoken=true1
+auth.basicauth=true1
+
+#auth.authdbtype=mysql
+#auth.authdburl=127.0.0.1:3306
+#auth.authdbdatabase=db1
+#auth.authdbusername=root
+#auth.authdbpassword=123456
 
 alter.type=http
 alter.http.url=http://127.0.0.1:18000/fr/postDeviceNotify
@@ -73,6 +81,21 @@ alter.http.password=
 alter.http.extinfo=devicdCode=001;address=北京
 alter.http.isdetail=false
 
+##heartbeat
+#service.http.heartbeat.flag=true
+#service.http.heartbeat.interval=60
+#service.mq.heartbeat.flag=true
+#service.mq.heartbeat.interval=60
+#service.prometheus.exporter.heartbeat.flag=true1
+#service.prometheus.exporter.heartbeat.interval=60
+##redis
+#redis.url=127.0.0.1:16379
+#redis.password=123456
+#redis.database=0
+#redis.pool.max.active.connection=0
+#redis.pool.max.idle.connection=16
+#redis.pool.idle.timeout=300
+
 ```
 
 ## db.参数 日志数据输出的数据库配置相关信息
@@ -83,7 +106,7 @@ alter.http.isdetail=false
 - db.password 连接数据库用户口令
 
 ## auth.参数 登录认证配置相关信息
-- auth.type 支持file和db类型
+- auth.type 支持file和db类型,db支持mysql,oracle,postgre
 - auth.username 登录用户名称
 - auth.password 登录口令（密文）paI+Td8SvwQtpZwOsIyO6Q== 匹配明文123456
 - auth.key 加密盐值（不可修改）
@@ -98,6 +121,21 @@ alter.http.isdetail=false
 - alter.http.password baseAuth认证用户密码，需要服务端支持
 - alter.http.extinfo 额外信息，需要服务端支持
 - alter.http.isdetail 是否输出日志明细
+
+## service.参数 服务心跳配置
+- service.http.heartbeat.flag 是否输出http服务心跳,true代表输出
+- service.http.heartbeat.interval 心跳输出频率，默认60秒
+- service.mq.heartbeat.flag 是否输出mq心跳,true代表输出
+- service.mq.heartbeat.interval 心跳输出频率，默认60秒
+
+## redis.参数 配合服务心跳使用
+- redis.url redis服务器地址
+- redis.password redis服务器密码
+- redis.database 数据库ID号
+- redis.pool.max.active.connection 最大激活连接
+- redis.pool.max.idle.connection 最大空闲连接
+- redis.pool.idle.timeout 空闲超时时间
+
 
 <br>更多配置信息持续更新...
 
@@ -174,6 +212,32 @@ CREATE TABLE `t_auth_user_info` (
   PRIMARY KEY (`username`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 insert into t_auth_user_info (username,password,writetime) values ('admin','paI+Td8SvwQtpZwOsIyO6Q==','2022-09-27 10:11:12');
+
+CREATE TABLE t_etl_service_heart (
+     UUID varchar(32) NOT NULL,
+     extinfo varchar(100) DEFAULT NULL,
+     username varchar(32) DEFAULT NULL,
+     flag varchar(32) DEFAULT '0',
+     type varchar(32) DEFAULT '0',
+     taskuuid varchar(32) DEFAULT NULL,
+     fileurl varchar(300) DEFAULT NULL,
+     taskdesc varchar(200) DEFAULT NULL,
+     nodeid varchar(100) DEFAULT NULL,
+     STATUS varchar(32) DEFAULT NULL,
+     writetime varchar(32) DEFAULT NULL,
+     PRIMARY KEY (UUID)
+);
+
+CREATE TABLE t_etl_ip_logs (
+   UUID VARCHAR(32) NOT NULL,
+   ip VARCHAR(30) DEFAULT NULL,
+   username VARCHAR(50) DEFAULT NULL,
+   describer VARCHAR(100) DEFAULT NULL,
+   writetime VARCHAR(32) DEFAULT NULL,
+   PRIMARY KEY (UUID)
+);
+
+
 ```
 
 
