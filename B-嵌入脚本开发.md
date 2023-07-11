@@ -231,7 +231,20 @@ func RunScript() (result bool, topErr error) {
     fmt.Println("err3:",err3)
     }
     ```
+   - GetLogger
+     <br> 获取日志操作能力，通过Infoln或Debugln或Traceln输出日志信息
+    ```shell
+    if err1!=nil{
+        common.GetLogger().Infoln("查询失败：",err1) 
+    }
+    ```
 
+    - GetUUID
+    <br> 返回uuid
+    ```shell
+     uuid := common.GetUUID() 
+  
+    ```
      
    
 
