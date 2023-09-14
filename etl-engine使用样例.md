@@ -13,6 +13,9 @@
 - [增量对比 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E5%A2%9E%E9%87%8F%E5%AF%B9%E6%AF%94---%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [Hive -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#hive---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [融合查询 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%9E%8D%E5%90%88%E6%9F%A5%E8%AF%A2---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
+- [CDC模式 mysql -> mysql](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B/_edit#cdc%E6%A8%A1%E5%BC%8F-mysql---mysql)
+- [CDC模式 postgre -> postgre](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B/_edit#cdc%E6%A8%A1%E5%BC%8F-postgre---postgre)
+
 
 # 测试样本表结构
 
@@ -631,3 +634,97 @@ Kafka生产者消息体样本
 
 
 ```
+
+## CDC模式 mysql -> mysql
+**将mysql增量数据实时同步到 mysql,oracle,postgre,elastic等数据库**<br>
+**更多配置细节请联系作者**<br>
+<br>命令行执行：
+<br>
+```shell
+./etl-engine -fileUrl ./mysqlbinlog_to_db.grf
+```
+<br>配置文件mysqlbinlog_to_db.grf 内容
+```shell
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Graph runMode="2" desc="读mysqlbin写db">
+  
+  <Node id="MYSQL_BINLOG_01"   type="MYSQL_BINLOG" desc="MYSQL_BINLOG输入节点1"
+      masterAddress="127.0.0.1:3306"
+      masterUserName="root"
+      masterPassword="******"
+      masterCanalIncludeTableRegex="db1.t_order_info"
+      masterCanalExcludeTableRegex=""
+      slaveOutputConnectionId="CONNECT_02"
+      slaveOutputMetaDataId="METADATA_01"
+      outputToCopyStream="false"
+  >
+  </Node>
+    <Node id="OUTPUT_TRASH_01" type="OUTPUT_TRASH" desc="输出1" >
+   </Node>
+
+  <Line id="LINE_01" type="STANDARD" from="MYSQL_BINLOG_01" to="OUTPUT_TRASH_01" order="0" metadata="METADATA_01"></Line>
+
+  <Metadata id="METADATA_01">
+
+        <Field name="hw_u1.t_1.c1" type="int" default="0" nullable="false"/>
+        <Field name="hw_u1.t_1.c2" type="string" default="" nullable="false"/>
+       <Field name="hw_u1.t_222.c3" type="decimal" default="0" nullable="false" dataFormat="2" />
+       <Field name="hw_u1.t_222.writetime" type="datetime" default="" nullable="false" dataFormat="YYYY-MM-DD hh:mm:ss"/>
+       <Field name="hw_u1.t_order_info.o_writetime" type="datetime" default="" nullable="false" dataFormat="YYYY-MM-DD hh:mm:ss"/>
+  </Metadata>
+
+    <Connection id="CONNECT_01" dbURL="127.0.0.1:3306" database="db2" username="root" password="******" batchSize="10000" type="MYSQL"/>
+    <Connection id="CONNECT_02" type="ORACLE" dbURL="127.0.0.1:1521" database="orcl" username="hw_u1" password="******" token="" org=""/>
+    <Connection id="CONNECT_03"  dbURL="127.0.0.1:5432" database="postgres" username="hw_u1" password="******"  batchSize="1000" type="POSTGRES"/>
+
+</Graph>
+
+```
+
+## CDC模式 postgre -> postgre
+**将postgre增量数据实时同步到 mysql,oracle,postgre,elastic等数据库**<br>
+**更多配置细节请联系作者**<br>
+<br>命令行执行：
+<br>
+```shell
+./etl-engine -fileUrl ./pgwal_to_db.grf
+```
+<br>配置文件pgwal_to_db.grf 内容
+```shell
+<?xml version="1.0" encoding="UTF-8"?>
+<Graph runMode="2" desc="读pgWal写db">
+  <Node id="PG_WAL_01"   type="PG_WAL" desc="PG_WAL输入节点1"
+      masterAddress="127.0.0.1:5432"
+    
+      masterDataBase="postgres"
+      masterUserName="hw_u1"
+      masterPassword="******"
+      masterPublicationTables="hw_u1.t_1"
+    
+      slaveOutputConnectionId="CONNECT_01"
+      slaveOutputMetaDataId="METADATA_01"
+      outputToCopyStream="false"
+  >
+  </Node>
+ <Node id="OUTPUT_TRASH_01" type="OUTPUT_TRASH" desc="输出1" >
+   </Node>
+
+  <Line id="LINE_01" type="STANDARD" from="PG_WAL_01" to="OUTPUT_TRASH_01" order="0" metadata="METADATA_01"></Line>
+
+  <Metadata id="METADATA_01">
+
+        <Field name="hw_u1.t_1.c1" type="int" default="0" nullable="false"/>
+  </Metadata>
+
+    <Connection id="CONNECT_01" dbURL="127.0.0.1:3306" database="db1" username="root" password="******" batchSize="10000" type="MYSQL"/>
+   <Connection  id="CONNECT_02" type="ORACLE" dbURL="127.0.0.1:1521" database="orcl" username="hw_u1" password="******" token="" org=""/>
+   <Connection id="CONNECT_03"  dbURL="127.0.0.1:5432" database="postgres" username="hw_u1" password="******"  batchSize="1000" type="POSTGRES"/>
+
+
+```
+
+
+
+
+
