@@ -643,6 +643,15 @@ Kafka生产者消息体样本
 ```shell
 ./etl-engine -fileUrl ./mysqlbinlog_to_db.grf
 ```
+<br>MySQL配置文件,配置事项
+
+```shell
+server-id = 123 
+log-bin    = /opt/mysql/data/mysql-bin
+binlog_format = ROW 
+
+```
+
 <br>配置文件mysqlbinlog_to_db.grf 内容
 ```shell
 
@@ -690,6 +699,20 @@ Kafka生产者消息体样本
 ```shell
 ./etl-engine -fileUrl ./pgwal_to_db.grf
 ```
+
+<br>postgresql.conf配置文件,配置事项
+```shell
+   wal_level = logical
+   max_replication_slots = 20
+   max_wal_senders = 20
+
+```
+<br>pg_hba.conf配置文件,配置事项
+```shell
+host    all         all              0.0.0.0/0               md5 
+
+```
+
 <br>配置文件pgwal_to_db.grf 内容
 ```shell
 <?xml version="1.0" encoding="UTF-8"?>
