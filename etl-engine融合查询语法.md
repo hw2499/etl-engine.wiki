@@ -1,6 +1,11 @@
 **流批一体数据交换 etl-engine 融合查询语法**
 <br>
 ![流批一体融合查询](https://i.postimg.cc/W3MZMjJ5/fedreation-1.png)
+<p align="center">场景1</p>
+
+![流批一体融合查询](https://i.postimg.cc/c1TLWd5P/fedreation-2.png)
+<p align="center">场景2</p>
+
 # 融合查询语法
 etl-engine引擎中的融合查询提供将多源数据在内存中重组关联查询并输出查询结果的能力。
 融合查询语法遵循ANSI SQL标准，与常规MySQL查询语法很相似。
@@ -40,7 +45,7 @@ SELECT
 ```
 
 - table 支持
-INNER JOIN、LEFT JOIN、RIGHT JOIN、OUTER  JOIN、CROSS JOIN等
+  INNER JOIN、LEFT JOIN、RIGHT JOIN、OUTER  JOIN、CROSS JOIN等
 
 
 ## 运算符支持
@@ -212,7 +217,7 @@ AVG([DISTINCT] expr)
 
   etl-engine使用手册(https://github.com/hw2499/etl-engine)
   etl-crontab使用手册(https://github.com/hw2499/etl-engine/wiki/etl-crontab%E8%B0%83%E5%BA%A6)
-  嵌入脚本开发(https://github.com/hw2499/etl-engine/wiki/%E5%B5%8C%E5%85%A5%E8%84%9A%E6%9C%AC%E5%BC%80%E5%8F%91)
+  嵌入脚本开发(https://github.com/hw2499/etl-engine/wiki/B-%E5%B5%8C%E5%85%A5%E8%84%9A%E6%9C%AC%E5%BC%80%E5%8F%91)
   etl-engine配置样例(https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B)
 
 
