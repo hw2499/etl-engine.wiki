@@ -636,7 +636,7 @@ Kafka生产者消息体样本
 ```
 
 ## CDC模式 mysql -> mysql
-**将mysql增量数据实时同步到 mysql,oracle,postgre,elastic等数据库**<br>
+**将mysql增量数据实时同步到 mysql,oracle,postgre,elastic等数据库(注意目标库mysql,oracle,postgre数据表要事先存在)**<br>
 **更多配置细节请联系作者**<br>
 <br>命令行执行：
 <br>
@@ -692,7 +692,7 @@ binlog_format = ROW
 ```
 
 ## CDC模式 postgre -> postgre
-**将postgre增量数据实时同步到 mysql,oracle,postgre,elastic等数据库**<br>
+**将postgre增量数据实时同步到 mysql,oracle,postgre,elastic等数据库(注意目标库mysql,oracle,postgre数据表要事先存在)**<br>
 **更多配置细节请联系作者**<br>
 <br>命令行执行：
 <br>
