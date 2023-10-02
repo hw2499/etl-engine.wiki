@@ -1,5 +1,7 @@
 ## 配置任务
-
+[配置任务](https://www.zhihu.com/zvideo/1677634935459102720)
+## 配置调度
+[配置调度](https://www.zhihu.com/zvideo/1679483244993867776)
 ## 读写blob字段
 
 ## 增量对比即增量同步
@@ -7,12 +9,14 @@
 ## 读写Hbase
 
 ## 嵌入Go脚本
-
+[嵌入Go脚本](https://www.zhihu.com/zvideo/1675182246339244032)
 ## MySQL CDC模式增量同步
-
+[MySQL_CDC数据同步到ES](https://www.zhihu.com/zvideo/1683072500387557376)
+<br>
+[MySQL_CDC数据同步](https://www.zhihu.com/zvideo/1677072535978655745)
 ## PostgreSQL CDC模式增量同步
-
+[Postgre_CDC数据同步](https://www.zhihu.com/zvideo/1682339598326448128)
 ## CDC模式主从复制
-
+[主从复制](https://www.zhihu.com/zvideo/1684864969798164480)
 ## CDC模式输出大宽表
-
+[输出大宽表](https://www.zhihu.com/zvideo/1688163474910425089)
