@@ -15,7 +15,7 @@
 - [融合查询 -> 写数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%9E%8D%E5%90%88%E6%9F%A5%E8%AF%A2---%E5%86%99%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [CDC模式 mysql -> mysql](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#cdc%E6%A8%A1%E5%BC%8F-mysql---mysql)
 - [CDC模式 postgre -> postgre](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#cdc%E6%A8%A1%E5%BC%8F-postgre---postgre)
-
+- [读写Hbase数据表]()
 
 # 测试样本表结构
 
@@ -51,6 +51,27 @@ CREATE TABLE `t_hive_u_info` (
   `writetime` VARCHAR(20) DEFAULT NULL,
   PRIMARY KEY (`uuid`)
 )  
+
+CREATE TABLE `t_user_info` (
+  `u_id` int(11) NOT NULL,
+  `u_name` varchar(50) NOT NULL ,
+  `u_phone` varchar(20) DEFAULT NULL,
+  `u_height` float DEFAULT NULL ',
+  `updated_time` varchar(50) ,
+  `created_time` varchar(50) ,
+  `deleted_time` varchar(50) 
+)
+
+CREATE TABLE `t_user_info_bk` (
+  `u_id` int(11) NOT NULL,
+  `u_name` varchar(50) NOT NULL ,
+  `u_phone` varchar(20) DEFAULT NULL,
+  `u_height` float DEFAULT NULL ',
+  `updated_time` varchar(50) ,
+  `created_time` varchar(50) ,
+  `deleted_time` varchar(50) 
+)
+
 
 //--- 融合查询样表 --- // 
 CREATE TABLE t_order_info (
@@ -115,6 +136,11 @@ create  table  t_u_info(
     writetime string
 )  
 row  format  delimited  fields   terminated  by  '\t';
+
+//--- hbase 表 ---//
+create 't_user_info','u_id','u_name','u_phone','u_height','updated_time','created_time','deleted_time'
+
+
 
 
 ```
@@ -747,6 +773,57 @@ host    all         all              0.0.0.0/0               md5
 
 
 ```
+
+## 读写Hbase数据表
+**通过thrift2服务接口访问,样本实现串行两个任务线,读mysql写hbase,读hbase写mysql**<br>
+<br>命令行执行：
+<br>
+```shell
+./etl-engine -fileUrl ./rw_hbase.grf
+```
+
+<br>配置文件rw_hbase.grf 内容
+```shell
+<?xml version="1.0" encoding="UTF-8"?>
+<Graph fileName="" desc="" aesKey="" runMode="1">
+    <Node id="DB_INPUT_TABLE_1" type="DB_INPUT_TABLE" fetchSize="1000" dbConnection="CONNECT_1" desc="">
+        <Script name="sqlScript">
+            <![CDATA[select u_id,u_name,u_phone,u_height,updated_time,created_time,deleted_time from t_user_info]]>
+        </Script>
+    </Node>
+    <Node id="HBASE_WRITER_1" type="HBASE_WRITER" dbConnection="CONNECT_2" batchSize="1000" 
+        tableName="t_user_info" 
+        rowKey="u_id" 
+        outputFields="u_id;u_name;u_phone;u_height;updated_time;created_time;deleted_time" 
+        renameOutputFields="u_id;u_name;u_phone;u_height;updated_time;created_time;deleted_time" desc="" />
+    <Node id="HBASE_READER_1" type="HBASE_READER" dbConnection="CONNECT_2" 
+        fetchSize="1000" 
+        tableName="t_user_info" 
+        cols="" 
+        limitRow="0" 
+        maxVersions="100" desc="" />
+    <Node id="DB_OUTPUT_TABLE_1" type="DB_OUTPUT_TABLE" batchSize="" dbConnection="CONNECT_1" outputFields="u_id;u_name;u_phone;u_height;updated_time;created_time;deleted_time" renameOutputFields="u_id;u_name;u_phone;u_height;updated_time;created_time;deleted_time" desc="" >
+        <Script name="sqlScript">
+            <![CDATA[insert into t_user_info_bk (u_id,u_name,u_phone,u_height,updated_time,created_time,deleted_time) values (?,?,?,?,?,?,?)]]>
+        </Script>
+    </Node>
+    <Line from="DB_INPUT_TABLE_1" to="HBASE_WRITER_1" type="STANDARD" order="0" metadata="METADATA_1" id="LINE_STANDARD_1"/>
+    <Line from="HBASE_READER_1" to="DB_OUTPUT_TABLE_1" type="STANDARD" order="1" metadata="METADATA_1" id="LINE_STANDARD_2"/>
+    <Metadata id="METADATA_1" fileUrl="" >
+        <Field name="u_id" type="int" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="u_name" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="u_phone" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="u_height" type="float" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="updated_time" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="created_time" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="deleted_time" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+    </Metadata>
+    <Connection id="CONNECT_1" type="MYSQL" dbURL="127.0.0.1:3306" database="db2" username="root" password="mysql" token="" org=""/>
+    <Connection id="CONNECT_2" type="HBASE" dbURL="127.0.0.1:9090" database="" username="" password="" token="" org=""/>
+</Graph>
+
+```
+
 
 
 
