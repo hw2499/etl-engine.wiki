@@ -3,7 +3,7 @@
 ## 配置调度
 [配置调度](https://www.zhihu.com/zvideo/1679483244993867776)
 ## 读写blob字段
-
+[读写blob字段](https://www.zhihu.com/zvideo/1692547026351591425)
 ## 增量对比即增量同步
 
 ## 读写Hbase
