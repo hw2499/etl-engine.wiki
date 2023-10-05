@@ -171,11 +171,11 @@ CREATE TABLE `t_etl_logs` (
   PRIMARY KEY (`UUID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-/*Table structure for table `t_job_list` */
+/*Table structure for table `t_etl_job_list` */
 
-DROP TABLE IF EXISTS `t_job_list`;
+DROP TABLE IF EXISTS `t_etl_job_list`;
 
-CREATE TABLE `t_job_list` (
+CREATE TABLE `t_etl_job_list` (
   `UUID` varchar(32) NOT NULL,
   `username` varchar(32) ,
   `PORT` varchar(32) DEFAULT NULL,
@@ -187,11 +187,11 @@ CREATE TABLE `t_job_list` (
   PRIMARY KEY (`UUID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-/*Table structure for table `t_job_logs` */
+/*Table structure for table `t_etl_job_logs` */
 
-DROP TABLE IF EXISTS `t_job_logs`;
+DROP TABLE IF EXISTS `t_etl_job_logs`;
 
-CREATE TABLE `t_job_logs` (
+CREATE TABLE `t_etl_job_logs` (
   `UUID` varchar(32) NOT NULL,
   `username` varchar(32) ,
   `PORT` varchar(32) DEFAULT NULL,
@@ -206,13 +206,13 @@ CREATE TABLE `t_job_logs` (
   PRIMARY KEY (`UUID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-CREATE TABLE `t_auth_user_info` (
+CREATE TABLE `t_etl_auth_user_info` (
   `username` varchar(32) NOT NULL,
   `password` varchar(100) DEFAULT NULL,
   `writetime` varchar(32) DEFAULT NULL,
   PRIMARY KEY (`username`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-insert into t_auth_user_info (username,password,writetime) values ('admin','paI+Td8SvwQtpZwOsIyO6Q==','2022-09-27 10:11:12');
+insert into t_etl_auth_user_info (username,password,writetime) values ('admin','paI+Td8SvwQtpZwOsIyO6Q==','2022-09-27 10:11:12');
 
 CREATE TABLE t_etl_service_heart (
      UUID varchar(32) NOT NULL,
@@ -226,6 +226,7 @@ CREATE TABLE t_etl_service_heart (
      nodeid varchar(100) DEFAULT NULL,
      STATUS varchar(32) DEFAULT NULL,
      writetime varchar(32) DEFAULT NULL,
+     ip VARCHAR(30) DEFAULT NULL,
      PRIMARY KEY (UUID)
 );
 
