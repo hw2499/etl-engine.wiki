@@ -11,6 +11,8 @@
 ## 嵌入Go脚本
 [嵌入Go脚本](https://www.zhihu.com/zvideo/1675182246339244032)
 ## MySQL CDC模式增量同步
+[CDC模式任务配置](https://www.zhihu.com/zvideo/1693924440709193728)
+<br>
 [MySQL_CDC数据同步到ES](https://www.zhihu.com/zvideo/1683072500387557376)
 <br>
 [MySQL_CDC数据同步](https://www.zhihu.com/zvideo/1677072535978655745)
