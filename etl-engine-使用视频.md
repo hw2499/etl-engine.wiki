@@ -4,8 +4,14 @@
 [配置调度](https://www.zhihu.com/zvideo/1679483244993867776)
 ## 读写blob字段
 [读写blob字段](https://www.zhihu.com/zvideo/1692547026351591425)
-## 增量对比即增量同步
-
+## 增量对比节点
+[增量对比节点](https://www.zhihu.com/zvideo/1695721350390456320)
+## 融合查询节点
+[联邦查询]
+<br>
+[WITH语法创建虚拟表1]
+<br>
+[WITH语法创建虚拟表2]
 ## 读写Hbase
 
 ## 嵌入Go脚本
