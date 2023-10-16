@@ -7,13 +7,13 @@
 ## 增量对比节点
 [增量对比节点](https://www.zhihu.com/zvideo/1695721350390456320)
 ## 融合查询节点
-[联邦查询]
+[联邦查询](https://www.zhihu.com/zvideo/1697224512465240064)
 <br>
 [WITH语法创建虚拟表1]
 <br>
 [WITH语法创建虚拟表2]
 ## 读写Hbase
-
+[读写Hbase]
 ## 嵌入Go脚本
 [嵌入Go脚本](https://www.zhihu.com/zvideo/1675182246339244032)
 ## MySQL CDC模式增量同步
