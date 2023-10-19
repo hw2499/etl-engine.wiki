@@ -29,6 +29,42 @@ ORDER BY
 	INTEGER(SUBSTRING(t_u.u_id,3))  ASC 
 ```
 
+```shell
+-- 左连接样本1
+
+WITH  t_r2 
+ ( u_id,u_name,u_phone) 
+as (
+select u_id,u_name,lpad(substr(u_phone,7,4),11,'*') as u_phone from t_u1
+union all
+select u_id,u_name,lpad(substr(u_phone,7,4),11,'*') as u_phone from t_u2
+)
+
+select 
+ sj_uuid as rdi_uuid,u_id as rdi_uid,u_name as rdi_uname, u_phone as rdi_uphone, IFNULL(sj_name,'未知') as rdi_sname, IFNULL(sj_score,0) as rdi_score, IFNULL(sj_writetime,'未知') as rdi_writetime 
+from t_r1 left join  t_r2 on t_r1.sj_uid=t_r2.u_id 
+
+
+-- 左连接样本2
+
+WITH  t_r2 
+ ( u_id,u_name,u_phone) 
+as (
+select u_id,u_name,lpad(substr(u_phone,7,4),11,'*') as u_phone from t_u1
+union all
+select u_id,u_name,lpad(substr(u_phone,7,4),11,'*') as u_phone from t_u2
+)
+,  t_r3
+ ( u_id,u_name,u_phone) 
+as (
+  select * from t_r2 where u_id>100
+) 
+select 
+ sj_uuid as rdi_uuid,IFNULL(u_id,0) as rdi_uid,IFNULL(u_name,'未知') as rdi_uname, IFNULL(u_phone,'未知') as rdi_uphone, IFNULL(sj_name,'未知') as rdi_sname, IFNULL(sj_score,0) as rdi_score, IFNULL(sj_writetime,'未知') as rdi_writetime 
+from t_r1 left join  t_r3 on t_r1.sj_uid=t_r3.u_id 
+
+```
+
 ## 语法格式
 
 - select 支持
