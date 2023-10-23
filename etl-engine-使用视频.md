@@ -4,12 +4,14 @@
 [配置调度](https://www.zhihu.com/zvideo/1679483244993867776)
 ## 读写blob字段
 [读写blob字段](https://www.zhihu.com/zvideo/1692547026351591425)
+## 读写excel文件
+[读写excel文件]
 ## 增量对比节点
 [增量对比节点](https://www.zhihu.com/zvideo/1695721350390456320)
 ## 融合查询节点
 [联邦查询](https://www.zhihu.com/zvideo/1697224512465240064)
 <br>
-[WITH语法创建虚拟表1]
+[WITH语法创建虚拟表1](https://www.zhihu.com/zvideo/1699756540108582913)
 <br>
 [WITH语法创建虚拟表2]
 ## 读写Hbase
