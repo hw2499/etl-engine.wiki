@@ -64,6 +64,36 @@ select
 from t_r1 left join  t_r3 on t_r1.sj_uid=t_r3.u_id 
 
 ```
+## 融合查询API
+
+- CommonFusionQuery
+  <br>融合查询使用样本
+
+```shell
+    //融合查询语法
+	federationQuery := "SELECT t_u.u_id,t_u.u_name,t_u.u_phone,t_o.o_id,t_o.o_price,t_o.o_number,t_o.o_money,t_o.o_writetime,t_p.p_id,t_p.p_name,t_p.p_contacts,t_p.p_desc  FROM  t_u inner JOIN  t_o  ON t_o.u_id=t_u.u_id inner JOIN  t_p ON t_o.p_id=t_p.p_id ORDER BY  INTEGER(SUBSTRING(t_u.u_id,3))  ASC "
+	//表别名
+	tableAliasName := []string{"t_o","t_u","t_p"}
+
+	jsonRows := []string{
+		gjson.Parse(newRows).Get("rows").String(),
+		gjson.Parse(userInfoRows).Get("rows").String(),
+		gjson.Parse(productInfoRows).Get("rows").String(),
+		}
+
+
+	newRows,err1 := common.CommonFusionQuery(federationQuery,tableAliasName,jsonRows)
+	if err1!=nil{
+		fmt.Println("融合查询失败：",err1)
+		return "",err1
+	}else{
+		return newRows,nil
+	}
+
+```
+
+- 嵌入脚本开发
+<br>融合查询API需要嵌入到节点中使用[参看嵌入脚本开发](https://github.com/hw2499/etl-engine/wiki/B-%E5%B5%8C%E5%85%A5%E8%84%9A%E6%9C%AC%E5%BC%80%E5%8F%91#%E5%85%AC%E5%85%B1%E5%BA%93)
 
 ## 语法格式
 
