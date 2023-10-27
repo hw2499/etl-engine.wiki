@@ -246,7 +246,31 @@ func RunScript() (result bool, topErr error) {
   
     ```
      
-   
+     - CommonFusionQuery
+  <br>融合查询
+
+```shell
+    //融合查询语法
+	federationQuery := "SELECT t_u.u_id,t_u.u_name,t_u.u_phone,t_o.o_id,t_o.o_price,t_o.o_number,t_o.o_money,t_o.o_writetime,t_p.p_id,t_p.p_name,t_p.p_contacts,t_p.p_desc  FROM  t_u inner JOIN  t_o  ON t_o.u_id=t_u.u_id inner JOIN  t_p ON t_o.p_id=t_p.p_id ORDER BY  INTEGER(SUBSTRING(t_u.u_id,3))  ASC "
+	//表别名
+	tableAliasName := []string{"t_o","t_u","t_p"}
+
+	jsonRows := []string{
+		gjson.Parse(newRows).Get("rows").String(),
+		gjson.Parse(userInfoRows).Get("rows").String(),
+		gjson.Parse(productInfoRows).Get("rows").String(),
+		}
+
+
+	newRows,err1 := common.CommonFusionQuery(federationQuery,tableAliasName,jsonRows)
+	if err1!=nil{
+		fmt.Println("融合查询失败：",err1)
+		return "",err1
+	}else{
+		return newRows,nil
+	}
+
+```
 
 
 
