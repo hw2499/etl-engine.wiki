@@ -272,7 +272,21 @@ func RunScript() (result bool, topErr error) {
 
 ```
 
-
+  - SendMail
+  <br>发送邮件
+  
+  ```shell
+    from := "11@qq.com"
+    to := []string{"22@sohu.com"}
+    cc := []string{"11@qq.com"}
+    bcc := []string{}
+    subject := "测试发送邮件" + time.Now().Format("2006-01-02 15:04:05")
+    text := []byte("您好：这是一封测试邮件，无需回复")
+    //html := []byte("<h1>您好，XXX先生：</h1><p>验证码：<font color='red'>00182</font><p>")
+ 
+	sendMail(from, to, cc, bcc, subject, text, []byte(""), nil)
+  
+  ```
 
 # 公共变量
 1. 公共变量的生命周期作用于每个etl-engine任务运行开始到运行结束之间。
