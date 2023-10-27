@@ -249,7 +249,7 @@ func RunScript() (result bool, topErr error) {
      - CommonFusionQuery
   <br>融合查询
 
-```shell
+    ```shell
     //融合查询语法
 	federationQuery := "SELECT t_u.u_id,t_u.u_name,t_u.u_phone,t_o.o_id,t_o.o_price,t_o.o_number,t_o.o_money,t_o.o_writetime,t_p.p_id,t_p.p_name,t_p.p_contacts,t_p.p_desc  FROM  t_u inner JOIN  t_o  ON t_o.u_id=t_u.u_id inner JOIN  t_p ON t_o.p_id=t_p.p_id ORDER BY  INTEGER(SUBSTRING(t_u.u_id,3))  ASC "
 	//表别名
@@ -270,12 +270,12 @@ func RunScript() (result bool, topErr error) {
 		return newRows,nil
 	}
 
-```
+    ```
 
-  - SendMail
+   - SendMail
   <br>发送邮件
   
-  ```shell
+    ```shell
     from := "11@qq.com"
     to := []string{"22@sohu.com"}
     cc := []string{"11@qq.com"}
@@ -286,7 +286,7 @@ func RunScript() (result bool, topErr error) {
  
 	sendMail(from, to, cc, bcc, subject, text, []byte(""), nil)
   
-  ```
+    ```
 
 # 公共变量
 1. 公共变量的生命周期作用于每个etl-engine任务运行开始到运行结束之间。
