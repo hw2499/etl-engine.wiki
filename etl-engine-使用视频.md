@@ -5,7 +5,10 @@
 ## 读写blob字段
 [读写blob字段](https://www.zhihu.com/zvideo/1692547026351591425)
 ## 读写excel文件
-[读写excel文件]
+[读excel文件]
+[写excel文件]
+## 执行SQL脚本
+[执行SQL脚本]
 ## 增量对比节点
 [增量对比节点](https://www.zhihu.com/zvideo/1695721350390456320)
 ## 融合查询节点
