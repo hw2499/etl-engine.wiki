@@ -5,7 +5,8 @@
 ## 读写blob字段
 [读写blob字段](https://www.zhihu.com/zvideo/1692547026351591425)
 ## 读写excel文件
-[读excel文件]
+[读excel文件](https://www.zhihu.com/zvideo/1702656137311244290)
+<br>
 [写excel文件]
 ## 执行SQL脚本
 [执行SQL脚本]
