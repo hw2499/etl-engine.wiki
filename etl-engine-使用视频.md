@@ -19,7 +19,7 @@
 <br>
 [WITH语法创建虚拟表2]
 ## 读写Hbase
-[读写Hbase]
+[读写Hbase](https://www.zhihu.com/zvideo/1704447869069856768)
 ## 嵌入Go脚本
 [嵌入Go脚本](https://www.zhihu.com/zvideo/1675182246339244032)
 ## MySQL CDC模式增量同步
