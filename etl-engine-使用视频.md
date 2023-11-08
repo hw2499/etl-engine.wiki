@@ -1,7 +1,7 @@
 ## 配置任务
 [配置任务](https://www.zhihu.com/zvideo/1677634935459102720)
 ## 元数据MetaData
-[MetaData]
+[MetaData](https://www.zhihu.com/zvideo/1705579221458690049)
 ## 配置调度
 [配置调度](https://www.zhihu.com/zvideo/1679483244993867776)
 ## 读写blob字段
