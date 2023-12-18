@@ -9,7 +9,7 @@
 ## 读写excel文件
 [读excel文件](https://www.zhihu.com/zvideo/1702656137311244290)
 <br>
-[写excel文件]
+[写excel文件](https://www.zhihu.com/zvideo/1720032955110600704)
 ## 执行SQL脚本
 [执行SQL脚本](https://www.zhihu.com/zvideo/1710263754116153344)
 ## 执行系统脚本
