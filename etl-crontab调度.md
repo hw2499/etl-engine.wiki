@@ -250,3 +250,46 @@ CREATE TABLE t_etl_ip_logs (
 |------|---------|--------|----|-----|-----|
 | POST | 立即运行指定的Job，供外部系统使用   | /runJobForGraphFile     | "jsondata":{ "method":"runjobforgraphfile","username":"u1","graphfile":"d:/读写数据表1.grf","globalargs":"arg1=abc;arg2=上海" }                                                             | Body:x-www-form-urlencoded                                                           | {"status":"success","msg":""}                                                                                                                                                  |
 
+# 第三方系统集成etl_crontab管理端界面
+1. 为方便第三方系统集成管理端页面，公开管理端URL
+
+   /etldesigner 任务设计器
+   <br>/etlcrondesigner 调度设计器
+   <br>/etlquerylogs 任务日志分析
+   <br>/etlqueryjobstatus 调度执行日志
+   <br>/etlbashboard 监控面板
+
+2. 第三方系统集成 etl_designer 管理页面样本
+
+```sh
+
+<template>
+<div>
+  <iframe :src="this.EtlServerUiUrl"
+          width="100%"
+          scrolling="no"
+          style="margin: 0px;padding: 0px;height: calc(100vh);border:none;overflow:hidden;"
+  />
+</div>
+</template>
+
+<script>
+let Base64 = require('js-base64').Base64
+export default {
+name: "commIntegrationPage.vue",
+  data(){
+    return{
+      EtlServerUiUrl : "http://127.0.0.1:8080/etl_designer/etlbashboard?username=admin&password="+Base64.encode("paI+Td8SvwQtpZwOsIyO6Q==")+"&serverAddress=http://127.0.0.1:11100/",
+    }
+  }
+}
+</script>
+
+```
+
+
+
+
+
+
+
