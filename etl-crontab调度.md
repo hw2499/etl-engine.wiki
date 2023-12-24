@@ -259,7 +259,7 @@ CREATE TABLE t_etl_ip_logs (
    <br>/etlqueryjobstatus 调度执行日志
    <br>/etlbashboard 监控面板
 
-2. 第三方系统集成 etl_designer 管理页面样本
+2. 第三方系统集成 etl_crontab 管理页面样本
 
 ```sh
 
