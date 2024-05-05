@@ -16,6 +16,9 @@
 - [CDC模式 mysql -> mysql](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#cdc%E6%A8%A1%E5%BC%8F-mysql---mysql)
 - [CDC模式 postgre -> postgre](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#cdc%E6%A8%A1%E5%BC%8F-postgre---postgre)
 - [读写Hbase数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%AF%BB%E5%86%99hbase%E6%95%B0%E6%8D%AE%E8%A1%A8)
+- [读redis -> 写redis]()
+
+
 
 # 测试样本表结构
 
@@ -827,6 +830,41 @@ ALTER TABLE hw_u1.t_4  REPLICA IDENTITY  FULL ;
     <Connection id="CONNECT_2" type="HBASE" dbURL="127.0.0.1:9090" database="" username="" password="" token="" org=""/>
 </Graph>
 
+```
+
+## 读redis -> 写redis
+**读redis写redis**<br>
+<br>命令行执行：
+<br>
+```shell
+./etl-engine -fileUrl ./rw_redis.grf
+```
+
+<br>配置文件rw_redis.grf 内容
+```shell
+<?xml version="1.0" encoding="UTF-8"?>
+<Graph>
+
+  <Node id="REDIS_READER_01"   type="REDIS_READER" desc="输入节点1" nameServer="127.0.0.1:6379" password="******" db="0"   patternMatchKey="true" keys="H*">
+  </Node>
+
+<Node id="REDIS_WRITER_01"   type="REDIS_WRITER" desc="输出节点1"  nameServer="127.0.0.1:6379"   password="******" db="1"  
+patternMatchKey="true"  
+outputFields="key;value"  
+renameOutputFields="key;value" >
+</Node>
+
+<Line id="LINE_01" type="STANDARD" from="REDIS_READER_01" to="REDIS_WRITER_01" order="0" metadata="METADATA_01"></Line>
+
+
+  <Metadata id="METADATA_01">
+	<Field name="key" type="string" default="-1" nullable="false"/>
+	<Field name="value" type="string" default="-1" nullable="false"/>
+	<Field name="key_ttl" type="int" default="-1" nullable="false"/>
+  </Metadata>
+
+
+</Graph>
 ```
 
 
