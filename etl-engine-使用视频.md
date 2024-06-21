@@ -40,3 +40,5 @@
 [主从复制](https://www.zhihu.com/zvideo/1684864969798164480)
 ## CDC模式输出大宽表
 [输出大宽表](https://www.zhihu.com/zvideo/1688163474910425089)
+## 读写Redis
+[读写Redis](https://www.zhihu.com/zvideo/1787525344728850432)
