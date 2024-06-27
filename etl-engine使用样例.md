@@ -17,7 +17,7 @@
 - [CDC模式 postgre -> postgre](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#cdc%E6%A8%A1%E5%BC%8F-postgre---postgre)
 - [读写Hbase数据表](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%AF%BB%E5%86%99hbase%E6%95%B0%E6%8D%AE%E8%A1%A8)
 - [读redis -> 写redis](https://github.com/hw2499/etl-engine/wiki/etl-engine%E4%BD%BF%E7%94%A8%E6%A0%B7%E4%BE%8B#%E8%AF%BBredis---%E5%86%99redis)
-
+- [redis与mysql相互同步]()
 
 
 # 测试样本表结构
@@ -75,6 +75,14 @@ CREATE TABLE `t_user_info_bk` (
   `deleted_time` varchar(50) 
 )
 
+CREATE TABLE t_redis_info (
+  id VARCHAR(32) NOT NULL,
+  caption VARCHAR(50),
+  tag VARCHAR(50),
+  memo VARCHAR(100),
+  writetime VARCHAR(19),
+  PRIMARY KEY (id)
+)
 
 //--- 融合查询样表 --- // 
 CREATE TABLE t_order_info (
@@ -867,6 +875,70 @@ renameOutputFields="key;value" >
 </Graph>
 ```
 
+
+
+## redis与mysql相互同步
+**读mysql写redis,读redis写mysql(嵌入go脚本增加字段),串行执行任务**<br>
+<br>命令行执行：
+<br>
+```shell
+./etl-engine -fileUrl ./rw_redis_mysql.grf
+```
+<br>配置文件rw_redis_mysql.grf 内容
+```shell
+<?xml version="1.0" encoding="UTF-8"?>
+<Graph runMode="1">
+
+    <Node id="DB_INPUT_TABLE_1" type="DB_INPUT_TABLE" fetchSize="1000" dbConnection="CONNECT_1"  desc="读数据表" >
+        <Script name="sqlScript">
+            <![CDATA[ SELECT caption AS k  ,CONCAT(id,'_',caption,'_',memo,'_', tag) AS v  FROM t_redis_info]]>
+        </Script>
+    </Node>
+    <Node id="DB_OUTPUT_TABLE_1" type="DB_OUTPUT_TABLE"  dbConnection="CONNECT_1" outputFields="id;key;value" renameOutputFields="id;caption;memo"    desc="写数据表" >
+        <Script name="sqlScript">
+            <![CDATA[INSERT INTO t_redis_info (id,caption,memo) VALUES(?,?,?);]]>
+        </Script>
+        <BeforeOut>
+            <![CDATA[package ext
+import (
+	"errors"
+	"fmt"
+	"strconv"
+	"github.com/tidwall/gjson"
+	"github.com/tidwall/sjson"
+	"etl-engine/etl/tool/extlibs/common"
+)
+func RunScript(dataValue string) (result string, topErr error) {
+	newRows := ""
+	rows := gjson.Get(dataValue, "rows")
+	for index, row := range rows.Array() {
+	  	//tmpStr, _ := sjson.Set(row.String(), "id", time.Now().Format("2006-01-02 15:04:05.000"))
+	  	//增加一个字段名称为id的列
+		tmpStr, _ := sjson.Set(row.String(), "id",  common.GetUUID() )
+		
+		newRows, _ = sjson.SetRaw(newRows, "rows.-1", tmpStr)
+	}
+	return newRows, nil
+}]]>
+        </BeforeOut>
+    </Node>
+    <Node id="REDIS_WRITER_1" type="REDIS_WRITER" nameServer="127.0.0.1:16379" password="******" db="1" isGetTTL="false" patternMatchKey="true" outputFields="k;v" renameOutputFields="key;value" desc="写redis"  />
+    <Node id="REDIS_READER_1" type="REDIS_READER" nameServer="127.0.0.1:16379" password="******" db="1" isGetTTL="false" patternMatchKey="true" keys="*" desc="读redis"  />
+    <Line from="DB_INPUT_TABLE_1" to="REDIS_WRITER_1" type="STANDARD" order="0" metadata="METADATA_1"   id="LINE_STANDARD_1"/>
+    <Line from="REDIS_READER_1" to="DB_OUTPUT_TABLE_1" type="STANDARD" order="1" metadata="METADATA_2"   id="LINE_STANDARD_2"/>
+    <Metadata id="METADATA_2" >
+        <Field name="id" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="caption" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="memo" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+    </Metadata>
+    <Metadata id="METADATA_1" >
+        <Field name="key" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="value" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+    </Metadata>
+    <Connection   id="CONNECT_1" type="MYSQL" dbURL="127.0.0.1:3306" database="db1" username="root" password="******"  />
+</Graph>
+
+```
 
 
 
