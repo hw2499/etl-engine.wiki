@@ -284,9 +284,33 @@ func RunScript() (result bool, topErr error) {
     text := []byte("您好：这是一封测试邮件，无需回复")
     //html := []byte("<h1>您好，XXX先生：</h1><p>验证码：<font color='red'>00182</font><p>")
  
-	sendMail(from, to, cc, bcc, subject, text, []byte(""), nil)
+	common.sendMail(from, to, cc, bcc, subject, text, []byte(""), nil)
   
     ```
+   - Zip/GZip
+  <br> 压缩 文件或目录
+    ```shell
+     err := common.GZip([]string{"d:/tmp/a.xml"}, "d:/tmp/g.gz")
+  
+    ```
+
+    - UnZip/UnGZip
+  <br> 解压缩文件
+ 
+    ```shell
+     err := common.UnGZip("d:/tmp/t_u_o_p_info.txt.gz", "d:/tmp/a")
+  
+    ```
+
+   - MD5
+     <br> md5算法加密字符串
+     ```shell
+        code := common.MD5( "你好全世界")
+        fmt.Println("md5加密:",code)
+     ```
+
+
+
 
 # 公共变量
 1. 公共变量的生命周期作用于每个etl-engine任务运行开始到运行结束之间。
