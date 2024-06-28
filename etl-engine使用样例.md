@@ -894,9 +894,9 @@ renameOutputFields="key;value" >
             <![CDATA[ SELECT caption AS k  ,CONCAT(id,'_',caption,'_',memo,'_', tag) AS v  FROM t_redis_info]]>
         </Script>
     </Node>
-    <Node id="DB_OUTPUT_TABLE_1" type="DB_OUTPUT_TABLE"  dbConnection="CONNECT_1" outputFields="id;key;value" renameOutputFields="id;caption;memo"    desc="写数据表" >
+    <Node id="DB_OUTPUT_TABLE_1" type="DB_OUTPUT_TABLE"  dbConnection="CONNECT_1"  outputFields="id;caption;memo;tag;writetime" renameOutputFields="id;caption;memo;tag;writetime"     desc="写数据表" >
         <Script name="sqlScript">
-            <![CDATA[INSERT INTO t_redis_info (id,caption,memo) VALUES(?,?,?);]]>
+            <![CDATA[INSERT INTO t_redis_info (id,caption,memo,tag,writetime) VALUES(?,?,?,?,?);]]>
         </Script>
         <BeforeOut>
             <![CDATA[package ext
@@ -904,6 +904,8 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"strings"
+	"time"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
 	"etl-engine/etl/tool/extlibs/common"
@@ -912,10 +914,23 @@ func RunScript(dataValue string) (result string, topErr error) {
 	newRows := ""
 	rows := gjson.Get(dataValue, "rows")
 	for index, row := range rows.Array() {
-	  	//tmpStr, _ := sjson.Set(row.String(), "id", time.Now().Format("2006-01-02 15:04:05.000"))
+	  
 	  	//增加一个字段名称为id的列
 		tmpStr, _ := sjson.Set(row.String(), "id",  common.GetUUID() )
 		
+		//拆分字段并创建多个字段
+		values := gjson.Get(row.String(),"value").String()
+		vArr := strings.Split(values, ";")
+		caption := vArr[1]
+		memo := vArr[2]
+		tag := vArr[3]
+		tmpStr, _ = sjson.Set(tmpStr, "caption",  caption )
+		//tmpStr, _ = sjson.Set(tmpStr, "value",  memo )
+		//tmpStr, _ = sjson.Delete(tmpStr, "value")
+		tmpStr, _ = sjson.Set(tmpStr, "memo",  memo )
+		tmpStr, _ = sjson.Set(tmpStr, "tag",  tag )
+	    tmpStr, _ = sjson.Set(tmpStr, "writetime", time.Now().Format("2006-01-02 15:04:05"))
+		 common.GetLogger().Infoln("tmpStr:",tmpStr)
 		newRows, _ = sjson.SetRaw(newRows, "rows.-1", tmpStr)
 	}
 	return newRows, nil
@@ -930,6 +945,8 @@ func RunScript(dataValue string) (result string, topErr error) {
         <Field name="id" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
         <Field name="caption" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
         <Field name="memo" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="tag" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
+        <Field name="writetime" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
     </Metadata>
     <Metadata id="METADATA_1" >
         <Field name="key" type="string" default="" nullable="true" errDefault="" dataFormat="" dataLen=""/>
