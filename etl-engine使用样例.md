@@ -891,7 +891,7 @@ renameOutputFields="key;value" >
 
     <Node id="DB_INPUT_TABLE_1" type="DB_INPUT_TABLE" fetchSize="1000" dbConnection="CONNECT_1"  desc="读数据表" >
         <Script name="sqlScript">
-            <![CDATA[ SELECT caption AS k  ,CONCAT(id,'_',caption,'_',memo,'_', tag) AS v  FROM t_redis_info]]>
+            <![CDATA[ SELECT caption AS k  ,CONCAT(id,';',caption,';',memo,';', tag) AS v  FROM t_redis_info]]>
         </Script>
     </Node>
     <Node id="DB_OUTPUT_TABLE_1" type="DB_OUTPUT_TABLE"  dbConnection="CONNECT_1"  outputFields="id;caption;memo;tag;writetime" renameOutputFields="id;caption;memo;tag;writetime"     desc="写数据表" >
@@ -918,7 +918,7 @@ func RunScript(dataValue string) (result string, topErr error) {
 	  	//增加一个字段名称为id的列
 		tmpStr, _ := sjson.Set(row.String(), "id",  common.GetUUID() )
 		
-		//拆分字段并创建多个字段
+		//将系统默认输出的value字段拆分,并创建多个字段
 		values := gjson.Get(row.String(),"value").String()
 		vArr := strings.Split(values, ";")
 		caption := vArr[1]
