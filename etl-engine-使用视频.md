@@ -42,4 +42,5 @@
 [输出大宽表](https://www.zhihu.com/zvideo/1688163474910425089)
 ## 读写Redis
 [读写Redis](https://www.zhihu.com/zvideo/1787525344728850432)
+<br>
 [Redis与mysql数据同步](https://www.zhihu.com/zvideo/1791056027929698305)
