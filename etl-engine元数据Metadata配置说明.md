@@ -42,7 +42,7 @@
 
 ```
 
-## mysql 数据类型转换说明
+## mysql 
 ### 字符串类型 转换 日期类型
 
 |源数据库 |字符串string                    |目标数据库            |日期datetime|
@@ -70,7 +70,7 @@
 |mysql| 2023-01-01 10:11:12 | postgres |      元数据输出字段无需特殊设置 type="datetime"|
 |mysql| 2023-01-01 10:11:12 | oracle |        元数据输出字段无需特殊设置 type="datetime"|
 
-## sqlserver 数据类型转换说明
+## sqlserver 
 ### 字符串类型 转换 日期类型
 
 |源数据库   |   字符串string   |                 目标数据库  |         日期datetime|
@@ -99,7 +99,7 @@
 |sqlserver |2023-01-01 10:11:12.000 | oracle |     元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DDThh:mm:ss" dataLen="19"|
 
 
-## postgres 数据类型转换说明
+## postgres 
 ### 字符串类型 转换 日期类型
 
 | 源数据库      |      字符串string| 目标数据库     |        日期datetime|
@@ -128,7 +128,7 @@
 |postgres| 2023-01-01 10:11:12.000|  postgres |      元数据输出字段设置 type="string" dataFormat="YYYY-MM-DDThh:mm:ss" dataLen="19"|
 |postgres| 2023-01-01 10:11:12.000|  oracle |        元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DDThh:mm:ss" dataLen="19"|
 
-## oracle 数据类型转换说明
+## oracle 
 ### 字符串类型 转换 日期类型
 
 |源数据库 |     字符串string |          目标数据库    | 日期datetime                                                                                                                                                                   |
