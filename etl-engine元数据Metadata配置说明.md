@@ -93,7 +93,7 @@
 
 |源数据库  |日期datetime         |           目标数据库     |      日期datetime|
 |-----|-----|-----|-----|
-|sqlserver |2023-01-01 10:11:12.000 | sqlserver |  元数据输出字段设置 type="string" dataFormat="YYYY-MM-DD hh:mm:ss" dataLen="19"|
+|sqlserver |2023-01-01 10:11:12.000 | sqlserver |  元数据输出字段设置 type="string" dataFormat="YYYY-MM-DDThh:mm:ss" dataLen="19"|
 |sqlserver |2023-01-01 10:11:12.000 | mysql |      元数据输出字段设置 type="string" dataFormat="YYYY-MM-DDThh:mm:ss" dataLen="19"|
 |sqlserver |2023-01-01 10:11:12.000 | postgres |   元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DDThh:mm:ss" dataLen="19"|
 |sqlserver |2023-01-01 10:11:12.000 | oracle |     元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DDThh:mm:ss" dataLen="19"|
