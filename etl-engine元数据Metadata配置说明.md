@@ -75,7 +75,7 @@
 
 |源数据库   |   字符串string   |                 目标数据库  |         日期datetime|
 |-----|-----|-----|-----|
-|sqlserver  | 2023-01-01 10:11:12 |            mysql    |         元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DD hh:mm:ssZ+8h" dataLen="19" 其实是模拟成sqlserver字符串格式转换成mysql日期格式进行入库|
+|sqlserver  | 2023-01-01 10:11:12 |            mysql    |         元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DD hh:mm:ssZ+8h" dataLen="19" |
 |sqlserver   |2023-01-01 10:11:12  |           sqlserver |        元数据输出字段设置 type="datetime"|
 |sqlserver  | 2023-01-01 10:11:12  |           postgres |       元数据输出字段设置 type="datetime"|
 |sqlserver  | 2023-01-01 10:11:12   |          oracle    |        元数据输出字段设置 type="datetime"|
@@ -84,7 +84,7 @@
 
 |源数据库   |   日期datetime| 目标数据库     | 字符串string                                                                                                        |
 |-----|-----|-----------|------------------------------------------------------------------------------------------------------------------|
-|sqlserver |  2023-01-01 10:11:12.000 | mysql     | 元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DDThh:mm:ssZ+8h" dataLen="19" 其实是模拟成sqlserver日期格式转换成mysql的日期格式进行入库 |
+|sqlserver |  2023-01-01 10:11:12.000 | mysql     | 元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DDThh:mm:ssZ+8h" dataLen="19"  |
 |sqlserver |  2023-01-01 10:11:12.000 | sqlserver | 源数据查询语句中将日期字段如:f5 通过conver函数转换成YYYY-MM-DD HH:MI:SS格式 CONVERT(VARCHAR, f5, 120) as f5,元数据输出字段设置 type="string"     |
 |sqlserver |  2023-01-01 10:11:12.000  | postgres  | 源数据查询语句中将日期字段如:f5 通过conver函数转换成YYYY-MM-DD HH:MI:SS格式 CONVERT(VARCHAR, f5, 120) as f5,元数据输出字段设置 type="string"     |
 |sqlserver |  2023-01-01 10:11:12.000  | oracle    | 源数据查询语句中将日期字段如:f5 通过conver函数转换成YYYY-MM-DD HH:MI:SS格式 CONVERT(VARCHAR, f5, 120) as f5,元数据输出字段设置 type="string"     |
@@ -104,7 +104,7 @@
 
 | 源数据库      |      字符串string| 目标数据库     |        日期datetime|
 |-----------|-----|-----------|-----|
-| postgres  |  2023-01-01 10:11:12 | mysql     |           元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DD hh:mm:ssZ+8h" dataLen="19" 其实是模拟成pg字符串格式转换成mysql日期格式进行入库|
+| postgres  |  2023-01-01 10:11:12 | mysql     |           元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DD hh:mm:ssZ+8h" dataLen="19" |
 | postgres  |  2023-01-01 10:11:12 | sqlserver |        元数据输出字段设置 type="datetime"|
 | postgres  |  2023-01-01 10:11:12 | postgres  |       元数据输出字段设置 type="datetime"|
 | postgres  |  2023-01-01 10:11:12 | oracle    |         元数据输出字段设置 type="datetime"|
