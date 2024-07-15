@@ -33,7 +33,7 @@ etl_crontab.exe -freeLicense true
 
 ```shell
 <?xml version="1.0" encoding="UTF-8"?>
-<Jobs logLevel="trace" showLogo="true" port="11100" engineFile="d:/etl_engine.exe" confDir="d:/" startHttp="true" outDbLog="true" alterLog="false" serverCertFile="" serverKeyFile="" >
+<Jobs logLevel="trace" showLogo="true" port="11100" engineFile="d:/etl_engine.exe" confDir="d:/" startHttp="true" outDbLog="true" alterLog="false" serverCertFile="" serverKeyFile="" releasePage="false" webSocketPort="11101">
 </Jobs>
 ```
 1. logLevel 控制台输出日志级别（info，debug，trace）
