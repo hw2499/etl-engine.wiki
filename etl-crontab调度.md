@@ -3,7 +3,7 @@
 
 1. 支持通过crontab表达式配置并执行周期性etl-engine任务
 2. 支持将调度执行日志输出到数据库中
-3. 日志支持适配输出到mysql或postgre或oracle
+3. 日志支持适配输出到mysql或postgre或oracle或sqlserver
 4. 支持将执行失败情况发送预警通知
 
 # 功能特性
@@ -46,7 +46,8 @@ etl_crontab.exe -freeLicense true
 8. alterLog 是否输出预警信息
 9. serverCertFile https服务证书文件位置 
 10. serverKeyFile https服务秘钥文件位置 
-
+11. releasePage 是否允许第三方系统集成本系统
+12. webSocketPort 配置监听端口号（默认11101）,向前端推送系统控制台日志信息,不配置则关闭该功能.
 
 # 配置文件sys.properties
 
@@ -101,13 +102,14 @@ alter.http.isdetail=false
 
 ## db.参数 日志数据输出的数据库配置相关信息
 
+- db.type 连接数据库类型,支持mysql,oracle,postgre,sqlserver
 - db.url 连接数据库URL信息
 - db.database 连接数据库DB信息
 - db.username 连接数据库用户名称
 - db.password 连接数据库用户口令
 
 ## auth.参数 登录认证配置相关信息
-- auth.type 支持file和db类型,db支持mysql,oracle,postgre
+- auth.type 支持file和db类型,db支持mysql,oracle,postgre,sqlserver
 - auth.username 登录用户名称
 - auth.password 登录口令（密文）paI+Td8SvwQtpZwOsIyO6Q== 匹配明文123456
 - auth.key 加密盐值（不可修改）
