@@ -70,6 +70,69 @@
 |mysql| 2023-01-01 10:11:12 | postgres |      元数据输出字段无需特殊设置 type="datetime"|
 |mysql| 2023-01-01 10:11:12 | oracle |        元数据输出字段无需特殊设置 type="datetime"|
 
+### mysql样本表
+
+```shell
+CREATE TABLE `t_source_1` (
+  `f1` varchar(32) NOT NULL,
+  `f2` varchar(32) DEFAULT NULL,
+  `f3` int(11) DEFAULT NULL,
+  `f4` varchar(32) DEFAULT NULL,
+  `f5` datetime DEFAULT NULL
+);
+  
+CREATE TABLE `t_target_1` (
+  `c1` varchar(32) NOT NULL,
+  `c2` varchar(32) DEFAULT NULL,
+  `c3` int(11) DEFAULT '0',
+  `c4` varchar(32) DEFAULT NULL,
+  `c5` datetime DEFAULT NULL
+);   
+
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('1', 'a01', 1, '2022-07-10 23:20:22', '2022-07-10 23:20:22');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('10', '测试人员10', 10, '2022-07-10 23:20:13', '2022-07-10 23:20:13');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('11', '测试人员11', 11, '2022-07-10 23:20:14', '2022-07-10 23:20:14');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('12', '测试人员12', 12, '2022-07-10 23:20:15', '2022-07-10 23:20:15');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('13', '测试人员13', 13, '2022-07-10 23:20:16', '2022-07-10 23:20:16');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('14', '测试人员14', 14, '2022-07-10 23:20:17', '2022-07-10 23:20:17');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('15', '测试人员15', 15, '2022-07-10 23:20:18', '2022-07-10 23:20:18');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('16', '测试人员16', 16, '2022-07-10 23:20:19', '2022-07-10 23:20:19');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('17', '测试人员17', 17, '2022-07-10 23:20:20', '2022-07-10 23:20:20');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('18', '测试人员18', 18, '2022-07-10 23:20:21', '2022-07-10 23:20:21');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('19', '测试人员19', 19, '2022-07-10 23:20:01', '2022-07-10 23:20:01');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('2', 'a01', 2, '2022-07-10 23:20:23', '2022-07-10 23:20:23');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('20', '测试人员20', 20, '2022-07-10 23:20:02', '2022-07-10 23:20:02');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('3', 'c01', 3, '2022-07-10 23:20:24', '2022-07-10 23:20:24');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('4', 'd01', 4, '2022-07-10 23:20:25', '2022-07-10 23:20:25');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('5', 'e01', 5, '2022-07-10 23:20:26', '2022-07-10 23:20:26');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('6', 'f01', 6, '2022-07-10 23:20:27', '2022-07-10 23:20:27');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('7', 'g01', 7, '2022-07-10 23:20:28', '2022-07-10 23:20:28');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('8', 'h01', 8, '2022-07-10 23:20:29', '2022-07-10 23:20:29');
+INSERT INTO t_source_1 (f1, f2, f3, f4, f5)
+VALUES('9', 'i01', 9, '2022-07-10 23:20:12', '2022-07-10 23:20:12');
+
+```
+
+
 ## sqlserver 
 ### 字符串类型 转换 日期类型
 
@@ -157,8 +220,8 @@
 |源数据库  |日期datetime         |           目标数据库     | 日期datetime                                                                                                                                                                                                                                                                                |
 |-----|-----|-----|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |oracle | 2023-01-01 10:11:12.000 | mysql | 源数据查询语句中将日期字段如:f5 通过to_char函数转换成YYYY-MM-DD hh24:mi:ss格式, to_char(F5,'YYYY-MM-DD hh24:mi:ss') AS F5,元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DD hh:mm:ssZ+8h" dataLen="19" （这里加了8小时） 注意：由于oracle字段名称读出来是大写，因此要注意sql语句中字段大写,outputFields属性要设置大写,如outputFields="F1;F2;F3;F4;F5",否则读不出数据 |
-|oracle | 2023-01-01 10:11:12.000 | sqlserver | 源数据查询语句中将日期字段如:f5 通过to_char函数转换成YYYY-MM-DD hh24:mi:ss格式,to_char(F5,'YYYY-MM-DD hh24:mi:ss') AS F5, 元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DD hh:mm:ss" dataLen="19" （这里没加8小时） 注意：由于oracle字段名称读出来是大写，因此要注意sql语句中字段大写,outputFields属性要设置大写,如outputFields="F1;F2;F3;F4;F5",否则读不出数据     |
-|oracle | 2023-01-01 10:11:12.000 | postgres | 源数据查询语句中将日期字段如:f5 通过to_char函数转换成YYYY-MM-DD hh24:mi:ss格式,to_char(F5,'YYYY-MM-DD hh24:mi:ss') AS F5, 元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DD hh:mm:ss" dataLen="19" （这里没加8小时） 注意：由于oracle字段名称读出来是大写，因此要注意sql语句中字段大写,outputFields属性要设置大写,如outputFields="F1;F2;F3;F4;F5",否则读不出数据     |
+|oracle | 2023-01-01 10:11:12.000 | sqlserver | 源数据查询语句中将日期字段如:f5 通过to_char函数转换成YYYY-MM-DD hh24:mi:ss格式,to_char(F5,'YYYY-MM-DD hh24:mi:ss') AS F5, 元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DD hh:mm:ss" dataLen="19"   注意：由于oracle字段名称读出来是大写，因此要注意sql语句中字段大写,outputFields属性要设置大写,如outputFields="F1;F2;F3;F4;F5",否则读不出数据     |
+|oracle | 2023-01-01 10:11:12.000 | postgres | 源数据查询语句中将日期字段如:f5 通过to_char函数转换成YYYY-MM-DD hh24:mi:ss格式,to_char(F5,'YYYY-MM-DD hh24:mi:ss') AS F5, 元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DD hh:mm:ss" dataLen="19"   注意：由于oracle字段名称读出来是大写，因此要注意sql语句中字段大写,outputFields属性要设置大写,如outputFields="F1;F2;F3;F4;F5",否则读不出数据     |
 |oracle|  2023-01-01 10:11:12.000 |oracle | 源数据查询语句中将日期字段如:f5 通过to_char函数转换成YYYY-MM-DD hh24:mi:ss格式,to_char(F5,'YYYY-MM-DD hh24:mi:ss') AS F5, 元数据输出字段设置 type="datetime"注意：由于oracle字段名称读出来是大写，因此要注意sql语句中字段大写,outputFields属性要设置大写,如outputFields="F1;F2;F3;F4;F5",否则读不出数据                                                              |
 
 
