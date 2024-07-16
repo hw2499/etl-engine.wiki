@@ -162,6 +162,69 @@ VALUES('9', 'i01', 9, '2022-07-10 23:20:12', '2022-07-10 23:20:12');
 |sqlserver |2023-01-01 10:11:12.000 | oracle |     元数据输出字段设置 type="datetime" dataFormat="YYYY-MM-DDThh:mm:ss" dataLen="19"|
 
 
+### 日期类型转换字符串类型样本
+
+```shell
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Graph fileName="" desc="" runMode="2">
+    <BeforeRun>
+        <![CDATA[]]>
+    </BeforeRun>
+    <Node id="DB_INPUT_TABLE_1" type="DB_INPUT_TABLE" fetchSize="100" dbConnection="CONNECT_2" desc="" x="116" y="90" isLink="true" sortId="1">
+        <Script name="sqlScript">
+            <![CDATA[
+			select f1,f2,f3,CONVERT(VARCHAR, f5, 120) as f4,f5   from t_source_1
+			]]>
+        </Script>
+    </Node>
+
+<!--
+select f1,f2, f3,CONVERT(VARCHAR, f5, 120) as f5 from t_source_1
+-->
+
+    <Node id="DB_OUTPUT_TABLE_1" type="DB_OUTPUT_TABLE" batchSize="" dbConnection="CONNECT_2" outputFields="f1;f2;f3;f4;f5" renameOutputFields="c1;c2;c3;c4;c5"
+	_renameOutputFields="c1;c2;c3;c4;c5" outputTags="" renameOutputTags="" rp="" measurement="" desc="" x="346" y="118" isLink="true" sortId="2">
+        <Script name="sqlScript">
+            <![CDATA[
+			 insert into t_target_1 (c1,c2,c3, c4,c5) values (?,?,?,?,?)
+			]]>
+        </Script>
+		<!-- 
+		 insert into t_target_1 (c1,c2, c3,c5) values (:1,:2,:3,:4)
+		insert into t_target_1 (c1,c2, c3,c4,c5) values ($1,$2,$3,$4,$5)
+		insert into t_source_1 (f1,f2,f3,f4,f5) values (?,?,?,?,?)
+		insert into t_source_1 (f1,f2, f3,f4,f5) values ($1,$2,$3,$4,$5)
+		-->
+    </Node>
+    <Line from="DB_INPUT_TABLE_1" to="DB_OUTPUT_TABLE_1" type="STANDARD" order="0" metadata="METADATA_1" sortId="1" id="LINE_STANDARD_1"/>
+    <Metadata id="METADATA_1" sortId="1">
+        <Field name="c1" type="string" default="" nullable="true"/>
+        <Field name="c2" type="string" default="" nullable="true"/>
+        <Field name="c3" type="int" default="" nullable="true"/>
+		<Field name="c4" type="string" _dataFormat="YYYY-MM-DD hh:mm:ss" _dataLen="18" nullable="true"/>
+		<Field name="c5" type="string" dataFormat="YYYY-MM-DD hh:mm:ss" dataLen="19"  default="" nullable="true"/>
+
+		 <Field name="f1" type="string" default="" nullable="true"/>
+        <Field name="f2" type="string" default="" nullable="true"/>
+        <Field name="f3" type="int" default="" nullable="true"/>
+		<Field name="f4" type="string" _dataFormat="YYYY-MM-DDThh:mm:ssZ+8h" _dataLen="19"  default="" nullable="true"/>
+		<Field name="f5"  type="string" dataFormat="YYYY-MM-DD hh:mm:ss" dataLen="19"  default="" nullable="true"/>
+
+
+       
+    </Metadata>
+    <Connection sortId="1" id="CONNECT_1" type="MYSQL" dbURL="127.0.0.1:3306" database="db1" username="root" password="******" token="" org=""/>
+	<Connection sortId="2" id="CONNECT_2" type="SQLSERVER" dbURL="127.0.0.1:1433" database="master" username="sa" password="******" token="" org=""/>
+	<Connection id="CONNECT_3" dbURL="127.0.0.1:5432" database="postgres" username="hw_u1" password="******" batchSize="1000" type="POSTGRES" />
+	<Connection id="CONNECT_4" dbURL="127.0.0.1:1521" database="orcl" username="hw_u1" password="******"  batchSize="1000" type="ORACLE" />
+   
+
+</Graph>
+
+```
+
+
 ## postgres 
 ### 字符串类型 转换 日期类型
 
