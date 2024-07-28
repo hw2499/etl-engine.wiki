@@ -48,6 +48,8 @@ etl_crontab.exe -freeLicense true
 10. serverKeyFile https服务秘钥文件位置 
 11. releasePage 是否允许第三方系统集成本系统
 12. webSocketPort 配置监听端口号（默认11101）,向前端推送系统控制台日志信息,不配置则关闭该功能.
+13. ip 配置WEBUI监听IP,配合port使用.
+14. ip2 配置日志监控监听IP,配合webSocketPort使用.
 
 # 配置文件sys.properties
 
