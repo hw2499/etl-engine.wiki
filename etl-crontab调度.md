@@ -48,8 +48,10 @@ etl_crontab.exe -freeLicense true
 10. serverKeyFile https服务秘钥文件位置 
 11. releasePage 是否允许第三方系统集成本系统
 12. webSocketPort 配置监听端口号（默认11101）,向前端推送系统控制台日志信息,不配置则关闭该功能.
-13. ip 配置WEBUI监听IP,配合port使用.
-14. ip2 配置日志监控监听IP,配合webSocketPort使用.
+13. ip 配置WEBUI监听IP,配合port使用(用于内网,当部署在公有云时该ip是内网ip地址).
+14. ip2 配置日志监控监听IP,配合webSocketPort使用(用于内网,当部署在公有云时该ip是内网ip地址).
+15. ip3 配置日志监控监听IP,配合webSocketPort使用(当部署在公有云时,ip3是对外的外网ip地址,ip2是对内的ip地址).
+16. etlDesignerUrl 前端访问后端的接口地址,当部署在公有云时,该ip地址内容是外网ip地址,默认http://127.0.0.1:11100
 
 # 配置文件sys.properties
 
