@@ -1,5 +1,5 @@
 ## 部署及使用
-[部署及使用]<https://www.zhihu.com/zvideo/1854124866585903106>
+[部署及使用](https://www.zhihu.com/zvideo/1854124866585903106)
 ## 配置任务
 [配置任务](https://www.zhihu.com/zvideo/1677634935459102720)
 ## 元数据MetaData
